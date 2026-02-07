@@ -1,0 +1,54 @@
+# VORTEX Cargo Configuration
+
+[build]
+# Enable incremental compilation
+incremental = true
+
+[target.x86_64-pc-windows-msvc]
+# Windows-specific linker settings for faster builds
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.x86_64-unknown-linux-gnu]
+# Linux-specific settings
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[target.x86_64-apple-darwin]
+# macOS Intel
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[target.aarch64-apple-darwin]
+# macOS Apple Silicon
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[alias]
+# Useful aliases
+lint = "clippy --all-targets --all-features -- -D warnings"
+fmt-check = "fmt --all -- --check"
+test-all = "test --all-features"
+
+[env]
+# Environment variables
+RUST_BACKTRACE = "1"
+
+[net]
+# Network configuration
+retry = 3
+git-fetch-with-cli = true
+
+[profile.dev]
+# Development profile
+opt-level = 0
+debug = true
+incremental = true
+
+[profile.release]
+# Release profile - optimized for size and speed
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+# Optimize dependencies even in dev mode
+opt-level = 2

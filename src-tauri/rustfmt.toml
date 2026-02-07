@@ -1,0 +1,52 @@
+# VORTEX Rust Formatting Configuration
+# https://rust-lang.github.io/rustfmt/
+
+# Edition
+edition = "2021"
+
+# Line width
+max_width = 100
+
+# Indentation
+tab_spaces = 4
+hard_tabs = false
+
+# Imports
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+reorder_imports = true
+reorder_modules = true
+
+# Struct/Enum formatting
+struct_lit_single_line = true
+enum_discrim_align_threshold = 20
+
+# Function formatting
+fn_single_line = false
+fn_params_layout = "Tall"
+
+# Control flow
+control_brace_style = "AlwaysSameLine"
+force_explicit_abi = true
+
+# Match formatting
+match_arm_blocks = true
+match_block_trailing_comma = true
+
+# String formatting
+format_strings = false
+
+# Comments
+wrap_comments = false
+comment_width = 100
+normalize_comments = false
+normalize_doc_attributes = true
+
+# Misc
+use_small_heuristics = "Default"
+use_field_init_shorthand = true
+use_try_shorthand = true
+newline_style = "Auto"
+remove_nested_parens = true
+combine_control_expr = true
+overflow_delimited_expr = false

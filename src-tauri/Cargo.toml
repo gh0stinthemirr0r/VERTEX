@@ -1,0 +1,215 @@
+[package]
+name = "vertex"
+version = "1.0.0"
+description = "VERTEX - Enterprise Firewall Diagnostics Platform"
+authors = ["Aaron Stovall"]
+edition = "2021"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "VERTEX"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+# Tauri 2.0
+tauri = { version = "2.2", features = ["devtools"] }
+tauri-plugin-shell = "2.0"
+tauri-plugin-dialog = "2.0"
+tauri-plugin-fs = "2.0"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+
+# SSH - Pure Rust implementation
+russh = "0.46"
+russh-keys = "0.46"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "2.0"
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.8"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+log = "0.4"
+env_logger = "0.11"
+
+# Pattern matching
+regex = "1"
+
+# UUIDs
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Report generation
+genpdf = "0.2"
+rust_xlsxwriter = "0.77"
+zip = "0.6"
+
+# Security
+zeroize = { version = "1", features = ["derive"] }
+
+# Concurrency utilities
+parking_lot = "0.12"
+dashmap = "5.5"
+futures = "0.3"
+
+# Force updated transitive dependencies (security patches)
+bytes = "1.11.1"  # Fix RUSTSEC-2026-0007
+
+# Rate limiting
+governor = "0.6"
+
+# PA-DIAG dependencies
+once_cell = "1"
+secrecy = "0.8"
+anyhow = "1"
+dirs = "5"
+
+# HTTP client for Panorama API
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# URL encoding
+urlencoding = "2"
+
+# IP network handling
+ipnetwork = "0.20"
+ipnet = "2"
+
+# Cryptographic hashing
+sha2 = "0.10"
+sha1 = "0.10"
+md5 = "0.7"
+rand = "0.8"
+argon2 = "0.5"
+hex = "0.4"
+
+# URL handling
+url = "2.5"
+base64 = "0.22"
+
+# Database
+sqlx = { version = "0.8.1", features = ["runtime-tokio-rustls", "sqlite", "chrono", "uuid"] }
+
+# Spreadsheet handling (Request Engine)
+calamine = "0.24"
+umya-spreadsheet = "2.3"
+
+# Tech Analyzer dependencies
+flate2 = "1"
+tar = "0.4"
+quick-xml = "0.31"
+lazy_static = "1.4"
+
+# GHOSTSUITE dependencies
+hickory-resolver = "0.24"
+surge-ping = "0.8"
+socket2 = { version = "0.5", features = ["all"] }
+snmp = "0.2"
+
+# Utilities dependencies
+sysinfo = "0.30"
+ssh2 = "0.9"
+walkdir = "2"
+
+# GHOSTXFER dependencies
+rayon = "1.8"
+glob = "0.3"
+notify = "6.1"
+filetime = "0.2"
+crossbeam-channel = "0.5"
+russh-sftp = "2.0"
+rusqlite = { version = "0.32", features = ["bundled"] }
+suppaftp = { version = "5.3", features = ["async-secure"] }
+async-std = "1.12"
+
+# EV-TRACKR export dependencies
+printpdf = "0.7"
+docx-rs = "0.4"
+regex-lite = "0.1"
+
+# GHOST SSH Terminal Manager dependencies
+aes-gcm = "0.10"
+whoami = "1"
+hostname = "0.4"
+
+# GHOST Serial Console dependencies
+serialport = "4.5"
+
+# Windows session lock detection and file system
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_System_RemoteDesktop",
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_LibraryLoader",
+    "Win32_Storage_FileSystem"
+] }
+
+[features]
+default = []
+custom-protocol = []
+
+# Clippy lints per Software Security Standards Guideline
+# NOTE: Set to "warn" for existing codebase compatibility. New code should avoid these patterns.
+# Gradually migrate to "deny" as code is cleaned up.
+[lints.clippy]
+# Panic-inducing code - warn to encourage proper error handling
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+# Security-sensitive lints
+mem_forget = "deny"
+let_underscore_must_use = "warn"
+# Code quality
+large_futures = "warn"
+redundant_clone = "warn"
+inefficient_to_string = "warn"
+# Additional security lints
+missing_safety_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+# Concurrency correctness.
+# `parking_lot` guards are NOT await-safe — holding one across an `.await` makes
+# the future non-`Send` (so it cannot be a Tauri command) and can deadlock the
+# lock while the task is suspended. This caught two real instances in
+# `eklipse/ssh_channel.rs`; see docs/06 A5.4.
+await_holding_lock = "warn"
+await_holding_refcell_ref = "warn"
+
+[lints.rust]
+# Safety lints
+unsafe_code = "warn"
+missing_docs = "warn"
+
+# Release profile hardening per Software Security Standards Guideline
+[profile.release]
+# Link-Time Optimization for smaller binary and better performance
+lto = true
+# Single codegen unit for maximum optimization
+codegen-units = 1
+# Abort on panic - prevents unwinding attacks and reduces binary size
+panic = "abort"
+# Strip debug symbols from release builds
+strip = "symbols"
+# Enable overflow checks even in release (security over performance)
+overflow-checks = true
+# Optimize for binary size (use "3" for max speed instead)
+opt-level = "s"
+
+# Development profile - keep debug info but optimize slightly
+[profile.dev]
+# Keep panic unwinding for better debugging
+panic = "unwind"
+# Some optimization for faster dev builds
+opt-level = 1

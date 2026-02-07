@@ -1,0 +1,519 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PA-TACENG Design Tokens
+   ═══════════════════════════════════════════════════════════════════════════════
+   Futuristic • Racing Neon • Glassmorphism Luxury
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Nerd Font Declarations
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* JetBrains Mono Nerd Font - Primary Monospace */
+@font-face {
+	font-family: 'JetBrains Mono NF';
+	src: url('/fonts/JetBrainsMonoNerdFont-Light.ttf') format('truetype');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono NF';
+	src: url('/fonts/JetBrainsMonoNerdFont-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono NF';
+	src: url('/fonts/JetBrainsMonoNerdFont-Italic.ttf') format('truetype');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono NF';
+	src: url('/fonts/JetBrainsMonoNerdFont-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono NF';
+	src: url('/fonts/JetBrainsMonoNerdFont-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Fira Code Nerd Font - Code with Ligatures */
+@font-face {
+	font-family: 'Fira Code NF';
+	src: url('/fonts/FiraCodeNerdFont-Light.ttf') format('truetype');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Fira Code NF';
+	src: url('/fonts/FiraCodeNerdFont-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Fira Code NF';
+	src: url('/fonts/FiraCodeNerdFont-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Fira Code NF';
+	src: url('/fonts/FiraCodeNerdFont-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Ubuntu Sans Nerd Font - UI Sans-Serif */
+@font-face {
+	font-family: 'Ubuntu Sans NF';
+	src: url('/fonts/UbuntuSansNerdFont-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Ubuntu Sans NF';
+	src: url('/fonts/UbuntuSansNerdFont-Italic.ttf') format('truetype');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Ubuntu Sans NF';
+	src: url('/fonts/UbuntuSansNerdFont-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Ubuntu Sans NF';
+	src: url('/fonts/UbuntuSansNerdFont-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Hasklug Nerd Font - Display/Headers */
+@font-face {
+	font-family: 'Hasklug NF';
+	src: url('/fonts/HasklugNerdFont-Light.otf') format('opentype');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Hasklug NF';
+	src: url('/fonts/HasklugNerdFont-Regular.otf') format('opentype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Hasklug NF';
+	src: url('/fonts/HasklugNerdFont-Medium.otf') format('opentype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Hasklug NF';
+	src: url('/fonts/HasklugNerdFont-Bold.otf') format('opentype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Color Palette - Neon Core
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	/* Primary Neon - Cyan Spectrum */
+	--neon-cyan: #00f5ff;
+	--neon-cyan-50: #e6feff;
+	--neon-cyan-100: #b3fcff;
+	--neon-cyan-200: #80faff;
+	--neon-cyan-300: #4df8ff;
+	--neon-cyan-400: #1af6ff;
+	--neon-cyan-500: #00f5ff;
+	--neon-cyan-600: #00c4cc;
+	--neon-cyan-700: #009399;
+	--neon-cyan-800: #006266;
+	--neon-cyan-900: #003133;
+	
+	/* Secondary Neon - Violet Spectrum */
+	--neon-violet: #bf00ff;
+	--neon-violet-50: #f9e6ff;
+	--neon-violet-100: #edb3ff;
+	--neon-violet-200: #e180ff;
+	--neon-violet-300: #d54dff;
+	--neon-violet-400: #ca1aff;
+	--neon-violet-500: #bf00ff;
+	--neon-violet-600: #9900cc;
+	--neon-violet-700: #730099;
+	--neon-violet-800: #4d0066;
+	--neon-violet-900: #260033;
+	
+	/* Accent Neon Colors */
+	--neon-magenta: #ff00aa;
+	--neon-electric: #00ffaa;
+	--neon-gold: #ffd700;
+	--neon-orange: #ff6600;
+	--neon-pink: #ff0066;
+	--neon-blue: #0066ff;
+	
+	/* Glow Effects */
+	--neon-cyan-glow: rgba(0, 245, 255, 0.15);
+	--neon-violet-glow: rgba(191, 0, 255, 0.15);
+	--neon-magenta-glow: rgba(255, 0, 170, 0.15);
+	--neon-electric-glow: rgba(0, 255, 170, 0.15);
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Background Colors - Deep Space
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--bg-primary: #0a0e1a;
+	--bg-secondary: #0f1424;
+	--bg-tertiary: #141a2e;
+	--bg-elevated: #1a2138;
+	--bg-overlay: rgba(10, 14, 26, 0.95);
+	
+	/* Subtle Background Variations */
+	--bg-hover: rgba(0, 245, 255, 0.05);
+	--bg-active: rgba(0, 245, 255, 0.1);
+	--bg-selected: rgba(0, 245, 255, 0.15);
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Text Colors
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--text-primary: #f0f4ff;
+	--text-secondary: #a0aec0;
+	--text-tertiary: #64748b;
+	--text-muted: #475569;
+	--text-inverse: #0a0e1a;
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Border Colors
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--border-primary: rgba(0, 245, 255, 0.2);
+	--border-secondary: rgba(255, 255, 255, 0.08);
+	--border-tertiary: rgba(255, 255, 255, 0.04);
+	--border-focus: var(--neon-cyan);
+	--border-error: #ff3366;
+	--border-success: var(--neon-electric);
+	--border-warning: #ffaa00;
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Semantic Colors
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	/* Success */
+	--color-success: #00ffaa;
+	--color-success-bg: rgba(0, 255, 170, 0.1);
+	--color-success-border: rgba(0, 255, 170, 0.3);
+	
+	/* Warning */
+	--color-warning: #ffaa00;
+	--color-warning-bg: rgba(255, 170, 0, 0.1);
+	--color-warning-border: rgba(255, 170, 0, 0.3);
+	
+	/* Error / Danger */
+	--color-error: #ff3366;
+	--color-error-bg: rgba(255, 51, 102, 0.1);
+	--color-error-border: rgba(255, 51, 102, 0.3);
+	
+	/* Info */
+	--color-info: #00d4ff;
+	--color-info-bg: rgba(0, 212, 255, 0.1);
+	--color-info-border: rgba(0, 212, 255, 0.3);
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Typography Scale
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	/* Font Families - Nerd Fonts */
+	--font-sans: 'Ubuntu Sans NF', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+		'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+	--font-mono: 'JetBrains Mono NF', 'Fira Code NF', 'Fira Code', 'SF Mono', Monaco,
+		'Cascadia Code', Consolas, monospace;
+	--font-code: 'Fira Code NF', 'JetBrains Mono NF', 'Fira Code', monospace;
+	--font-display: 'Hasklug NF', 'Orbitron', 'Rajdhani', 'Exo 2', var(--font-sans);
+	
+	/* Font Sizes */
+	--text-xs: 0.75rem;      /* 12px */
+	--text-sm: 0.875rem;     /* 14px */
+	--text-base: 1rem;       /* 16px */
+	--text-lg: 1.125rem;     /* 18px */
+	--text-xl: 1.25rem;      /* 20px */
+	--text-2xl: 1.5rem;      /* 24px */
+	--text-3xl: 1.875rem;    /* 30px */
+	--text-4xl: 2.25rem;     /* 36px */
+	--text-5xl: 3rem;        /* 48px */
+	--text-6xl: 3.75rem;     /* 60px */
+	
+	/* Font Weights */
+	--font-light: 300;
+	--font-normal: 400;
+	--font-medium: 500;
+	--font-semibold: 600;
+	--font-bold: 700;
+	--font-extrabold: 800;
+	
+	/* Line Heights */
+	--leading-none: 1;
+	--leading-tight: 1.25;
+	--leading-snug: 1.375;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.625;
+	--leading-loose: 2;
+	
+	/* Letter Spacing */
+	--tracking-tighter: -0.05em;
+	--tracking-tight: -0.025em;
+	--tracking-normal: 0em;
+	--tracking-wide: 0.025em;
+	--tracking-wider: 0.05em;
+	--tracking-widest: 0.1em;
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Spacing Scale
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--space-0: 0;
+	--space-px: 1px;
+	--space-0-5: 0.125rem;   /* 2px */
+	--space-1: 0.25rem;      /* 4px */
+	--space-1-5: 0.375rem;   /* 6px */
+	--space-2: 0.5rem;       /* 8px */
+	--space-2-5: 0.625rem;   /* 10px */
+	--space-3: 0.75rem;      /* 12px */
+	--space-3-5: 0.875rem;   /* 14px */
+	--space-4: 1rem;         /* 16px */
+	--space-5: 1.25rem;      /* 20px */
+	--space-6: 1.5rem;       /* 24px */
+	--space-7: 1.75rem;      /* 28px */
+	--space-8: 2rem;         /* 32px */
+	--space-9: 2.25rem;      /* 36px */
+	--space-10: 2.5rem;      /* 40px */
+	--space-12: 3rem;        /* 48px */
+	--space-14: 3.5rem;      /* 56px */
+	--space-16: 4rem;        /* 64px */
+	--space-20: 5rem;        /* 80px */
+	--space-24: 6rem;        /* 96px */
+	--space-28: 7rem;        /* 112px */
+	--space-32: 8rem;        /* 128px */
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Border Radius
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--radius-none: 0;
+	--radius-sm: 0.25rem;    /* 4px */
+	--radius-md: 0.5rem;     /* 8px */
+	--radius-lg: 0.75rem;    /* 12px */
+	--radius-xl: 1rem;       /* 16px */
+	--radius-2xl: 1.5rem;    /* 24px */
+	--radius-3xl: 2rem;      /* 32px */
+	--radius-full: 9999px;
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Shadows - Neon Enhanced
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	/* Standard Elevation Shadows */
+	--shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.25);
+	--shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+	--shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.35);
+	--shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.4);
+	--shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.45);
+	
+	/* Neon Glow Shadows */
+	--shadow-neon-cyan-sm: 0 0 6px var(--neon-cyan-glow);
+	--shadow-neon-cyan-md: 0 0 10px var(--neon-cyan-glow);
+	--shadow-neon-cyan-lg: 0 0 15px var(--neon-cyan-glow), 0 0 30px rgba(0, 245, 255, 0.08);
+	--shadow-neon-cyan-xl: 0 0 20px var(--neon-cyan-glow), 0 0 40px rgba(0, 245, 255, 0.1);
+
+	--shadow-neon-violet-sm: 0 0 6px var(--neon-violet-glow);
+	--shadow-neon-violet-md: 0 0 10px var(--neon-violet-glow);
+	--shadow-neon-violet-lg: 0 0 15px var(--neon-violet-glow), 0 0 30px rgba(191, 0, 255, 0.08);
+
+	/* Combined Glow */
+	--shadow-neon-combined:
+		0 0 10px var(--neon-cyan-glow),
+		0 0 20px var(--neon-violet-glow);
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Transitions & Animations
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	/* Durations */
+	--duration-instant: 50ms;
+	--duration-fast: 150ms;
+	--duration-normal: 250ms;
+	--duration-slow: 400ms;
+	--duration-slower: 600ms;
+	--duration-slowest: 1000ms;
+	
+	/* Easing Functions */
+	--ease-linear: linear;
+	--ease-in: cubic-bezier(0.4, 0, 1, 1);
+	--ease-out: cubic-bezier(0, 0, 0.2, 1);
+	--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+	--ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+	--ease-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	--ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+	--ease-racing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	--ease-snap: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Z-Index Scale
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--z-base: 0;
+	--z-dropdown: 100;
+	--z-sticky: 200;
+	--z-fixed: 300;
+	--z-modal-backdrop: 400;
+	--z-modal: 500;
+	--z-popover: 600;
+	--z-tooltip: 700;
+	--z-notification: 800;
+	--z-max: 9999;
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Layout
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--container-xs: 20rem;    /* 320px */
+	--container-sm: 24rem;    /* 384px */
+	--container-md: 28rem;    /* 448px */
+	--container-lg: 32rem;    /* 512px */
+	--container-xl: 36rem;    /* 576px */
+	--container-2xl: 42rem;   /* 672px */
+	--container-3xl: 48rem;   /* 768px */
+	--container-4xl: 56rem;   /* 896px */
+	--container-5xl: 64rem;   /* 1024px */
+	--container-6xl: 72rem;   /* 1152px */
+	--container-7xl: 80rem;   /* 1280px */
+	--container-full: 100%;
+	
+	/* Sidebar & Navigation */
+	--sidebar-width: 280px;
+	--sidebar-collapsed: 64px;
+	--header-height: 64px;
+	--footer-height: 48px;
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Glassmorphism Properties
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	--glass-blur: 20px;
+	--glass-blur-light: 10px;
+	--glass-blur-heavy: 40px;
+	--glass-bg: rgba(10, 15, 30, 0.65);
+	--glass-bg-light: rgba(20, 30, 50, 0.55);
+	--glass-bg-dark: rgba(5, 8, 15, 0.8);
+	--glass-border: rgba(0, 245, 255, 0.15);
+	--glass-border-hover: rgba(0, 245, 255, 0.35);
+	--glass-border-active: rgba(0, 245, 255, 0.5);
+	
+	/* ─────────────────────────────────────────────────────────────────────────
+	   Gradients
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	/* Linear Gradients */
+	--gradient-primary: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-violet) 100%);
+	--gradient-secondary: linear-gradient(135deg, var(--neon-violet) 0%, var(--neon-magenta) 100%);
+	--gradient-success: linear-gradient(135deg, var(--neon-electric) 0%, var(--neon-cyan) 100%);
+	--gradient-danger: linear-gradient(135deg, #ff3366 0%, #ff0044 100%);
+	--gradient-warning: linear-gradient(135deg, #ffaa00 0%, #ff6600 100%);
+	
+	/* Radial Gradients */
+	--gradient-radial-cyan: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+	--gradient-radial-violet: radial-gradient(circle, var(--neon-violet) 0%, transparent 70%);
+	
+	/* Sweep Gradients (for racing effects) */
+	--gradient-neon-sweep: linear-gradient(90deg, 
+		transparent 0%, 
+		var(--neon-cyan) 20%, 
+		var(--neon-violet) 80%, 
+		transparent 100%
+	);
+	
+	/* Background Mesh */
+	--gradient-mesh: 
+		radial-gradient(at 20% 20%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+		radial-gradient(at 80% 80%, rgba(191, 0, 255, 0.1) 0%, transparent 50%),
+		radial-gradient(at 50% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Dark Mode (default) - Already dark, but we define it explicitly
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Light Mode Override (if ever needed)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="light"] {
+	--bg-primary: #f0f4ff;
+	--bg-secondary: #e2e8f0;
+	--bg-tertiary: #cbd5e1;
+	--bg-elevated: #ffffff;
+	
+	--text-primary: #0a0e1a;
+	--text-secondary: #334155;
+	--text-tertiary: #64748b;
+	
+	--glass-bg: rgba(255, 255, 255, 0.65);
+	--glass-bg-light: rgba(255, 255, 255, 0.8);
+	--glass-border: rgba(0, 150, 200, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   High Contrast Mode
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-contrast: high) {
+	:root {
+		--neon-cyan: #00ffff;
+		--neon-violet: #ff00ff;
+		--text-primary: #ffffff;
+		--text-secondary: #e0e0e0;
+		--border-primary: rgba(255, 255, 255, 0.3);
+	}
+}

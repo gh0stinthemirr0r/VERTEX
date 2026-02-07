@@ -1,0 +1,40 @@
+{
+  "recommendations": [
+    // Essential
+    "svelte.svelte-vscode",
+    "rust-lang.rust-analyzer",
+    "tauri-apps.tauri-vscode",
+
+    // Code Quality
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "editorconfig.editorconfig",
+
+    // Styling
+    "bradlc.vscode-tailwindcss",
+    "csstools.postcss",
+
+    // TypeScript
+    "ms-vscode.vscode-typescript-next",
+
+    // Testing
+    "vitest.explorer",
+
+    // Git
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+
+    // Utilities
+    "usernamehw.errorlens",
+    "streetsidesoftware.code-spell-checker",
+    "gruntfuggly.todo-tree",
+    "wayou.vscode-todo-highlight",
+
+    // API/Network
+    "humao.rest-client",
+
+    // Documentation
+    "yzhang.markdown-all-in-one"
+  ],
+  "unwantedRecommendations": []
+}

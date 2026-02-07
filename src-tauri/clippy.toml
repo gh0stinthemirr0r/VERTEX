@@ -1,0 +1,43 @@
+# VORTEX Clippy Configuration
+# https://rust-lang.github.io/rust-clippy/
+
+# Maximum cognitive complexity allowed for functions
+cognitive-complexity-threshold = 30
+
+# Minimum lines of code in a function before suggesting documentation
+missing-docs-in-crate-items = false
+
+# Type complexity threshold
+type-complexity-threshold = 250
+
+# Too many arguments threshold
+too-many-arguments-threshold = 10
+
+# Too many lines threshold
+too-many-lines-threshold = 200
+
+# Allowed identifier names (common in networking/protocols)
+allowed-idents-below-min-chars = ["x", "y", "z", "i", "j", "k", "n", "id", "ip", "ok", "db"]
+
+# Enum variant name repetition threshold
+enum-variant-name-threshold = 5
+
+# Future incompatibility threshold
+future-size-threshold = 256
+
+# Maximum struct boolean fields
+max-struct-bools = 5
+
+# Large error threshold (bytes)
+large-error-threshold = 256
+
+# Standard macro configuration
+standard-macro-braces = [
+    { name = "vec", brace = "[" },
+    { name = "format", brace = "(" },
+    { name = "println", brace = "(" },
+    { name = "print", brace = "(" },
+]
+
+# MSRV (Minimum Supported Rust Version)
+msrv = "1.75.0"
