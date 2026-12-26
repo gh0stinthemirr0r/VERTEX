@@ -1,0 +1,160 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "desktop"]
+# The desktop needs the system's own web view to be built.
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+authors = ["Aaron Stovall"]
+repository = "https://github.com/gh0stinthemirr0r/VERTEX"
+publish = false
+
+[workspace.dependencies]
+# First-party
+vertex-net = { path = "crates/net" }
+vertex-xml = { path = "crates/xml" }
+vertex-estate = { path = "crates/estate" }
+vertex-engine = { path = "crates/engine" }
+vertex-panos = { path = "crates/panos" }
+vertex-signal = { path = "crates/signal" }
+vertex-diag = { path = "crates/diag" }
+vertex-vault = { path = "crates/vault" }
+vertex-store = { path = "crates/store" }
+vertex-tools = { path = "crates/tools" }
+vertex-term = { path = "crates/term" }
+vertex-report = { path = "crates/report" }
+vertex-lab = { path = "crates/lab" }
+vertex-core = { path = "crates/core" }
+
+# Data
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+smallvec = { version = "1", features = ["serde", "union", "const_generics"] }
+rustc-hash = "2"
+indexmap = { version = "2", features = ["serde"] }
+quick-xml = "0.43"
+blake3 = "1"
+zstd = "0.13"
+rusqlite = { version = "0.44", features = ["bundled"] }
+regex = "1"
+etherparse = "0.21"
+flate2 = "1"
+tar = "0.4"
+ts-rs = { version = "12", features = ["serde-json-impl", "no-serde-warnings"] }
+base64 = "0.22"
+hex = "0.4"
+
+# Errors, time, ids
+thiserror = "2"
+anyhow = "1"
+jiff = { version = "1", features = ["serde"] }
+
+# Concurrency
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time", "fs", "process", "signal"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+futures = "0.3"
+rayon = "1"
+mimalloc = "3"
+parking_lot = "0.12"
+
+# Network and trust. One cryptography provider (aws-lc) everywhere.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12", "logging"] }
+rustls-platform-verifier = "0.7"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "form", "multipart", "gzip"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+x509-parser = "0.18"
+russh = { version = "0.66", default-features = false, features = ["aws-lc-rs", "flate2", "rsa", "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "kex-mlkem", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1"] }
+russh-sftp = "4"
+serialport = { version = "4", default-features = false }
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs", "pem"] }
+# The prebuilt assembly spares everybody who builds this an assembler.
+aws-lc-rs = { version = "1", features = ["prebuilt-nasm"] }
+argon2 = "0.6"
+keyring = "4"
+sha2 = "0.11"
+secrecy = "0.10"
+zeroize = "1"
+
+# Diagnostics
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Command line
+clap = { version = "4", features = ["derive", "wrap_help"] }
+anstream = "1"
+anstyle = "1"
+terminal_size = "0.4"
+unicode-width = "0.2"
+
+# Testing
+proptest = "1"
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# A diagnostic tool must never take itself down: every fallible path returns an error.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+# A lock held across .await stops the program sooner or later.
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+large_futures = "warn"
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+# Readability trade-offs we accept.
+too_many_arguments = "allow"
+type_complexity = "allow"
+module_inception = "allow"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+# Mostly glue between the engines, and slow to compile when optimised.
+[profile.dev.package.vertex-core]
+opt-level = 0
+
+[profile.dev.package.vertex-cli]
+opt-level = 0
+
+# Crypto, compression and parsing are unusably slow unoptimised.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+overflow-checks = true
+# Unwinding is deliberate: a panic in one background job is caught at the job
+# boundary and reported, instead of aborting every live session in the app.
+panic = "unwind"
+
+# Nothing in it takes time when it runs, but all of it does as a single unit.
+[profile.release.package.vertex-core]
+codegen-units = 16
+
+# Fast optimised builds for benchmarks and end-to-end runs.
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+strip = "none"

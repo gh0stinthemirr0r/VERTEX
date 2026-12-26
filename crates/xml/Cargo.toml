@@ -1,0 +1,20 @@
+[package]
+name = "vertex-xml"
+description = "Arena XML documents with path queries, provenance and Merkle diffing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+quick-xml.workspace = true
+rustc-hash.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

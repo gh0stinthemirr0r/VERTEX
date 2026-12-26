@@ -1,0 +1,51 @@
+# Counters that explain drops: name | what happened | what to do about it
+flow_policy_deny | A new connection was refused by the security policy. | Usually intended. If not, trace the connection to see which rule refuses it.
+flow_policy_nofwd | The packet needs a policy decision but there is no route or no zone for where it would go. | Check the route to the destination and the zone of the outgoing interface.
+flow_tcp_non_syn_drop | A TCP packet arrived without a known connection and without opening one. | Look for traffic that returns over another path, sessions that timed out, or a recent failover without session synchronisation.
+flow_fwd_l3_noroute | There is no route to the destination. | Check the routing table for the destination, and whether a routing neighbour went down.
+flow_fwd_l3_noarp | The next hop or host does not answer when asked for its hardware address. | Check whether the next hop is alive, and the netmask of the interface.
+flow_fwd_l3_ttl_zero | The packet had travelled through too many routers. | A few come from path tracing. Many of them mean a routing loop.
+flow_fwd_l3_bcast_drop | A broadcast was not forwarded. | Normal in most networks.
+flow_fwd_l3_mcast_drop | Multicast arrived although it is not being routed. | Normal unless multicast is supposed to pass.
+flow_fwd_zonechange | The route changed so that the session would leave through another zone. | Look for routes that changed at that time. Zones of alternative paths have to match for sessions to survive.
+flow_fwd_notopology | The packet arrived on an interface without a zone, router or VLAN. | Complete the interface's settings.
+flow_no_interface | The packet belongs to no configured interface, often because of an unknown VLAN tag. | Compare the VLANs of the switch port with the subinterfaces.
+flow_rcv_dot1q_tag_err | The packet carried a VLAN tag that no subinterface has. | Remove the VLAN at the switch or add the subinterface.
+flow_rcv_err | The packet was damaged when it was received. | Look at the errors of the interfaces, then at cables and transceivers.
+flow_rcv_inactive | The packet arrived on the passive firewall of a pair. | Normal in small numbers. Otherwise check where the neighbours send their traffic.
+flow_ipv6_disabled | IPv6 arrived but is switched off. | Switch it on if it is meant to be used, otherwise ignore it.
+flow_host_service_deny | Somebody tried to manage the firewall through a data interface that does not allow it. | Check the interface's management profile, and who is trying.
+flow_host_service_unknown | A packet addressed to the firewall itself asked for a service it does not offer. | Normal on interfaces that face the internet.
+flow_dos_rule_drop | A flood protection rule dropped the packet. | See which rule and address are concerned in the threat log.
+flow_dos_rule_deny | A flood protection rule refuses this traffic. | Check whether the rule is meant to match it.
+flow_dos_syncookie_cookie_sent | So many connections were opened that senders have to prove themselves first. | Find out who opens them. The protection is working.
+flow_dos_syncookie_not_tcp_syn_ack | Senders did not prove themselves, as in a flood with forged addresses. | Somebody may be attacking. Check the threat log for floods.
+flow_dos_syncookie_ack_err | The proof of a sender was wrong. | Typical for floods.
+flow_dos_red_tcp | Connections were dropped at random because there were too many of them. | Compare the limits of the zone protection profile with normal load.
+flow_dos_red_udp | The same for UDP. | Compare the limits of the zone protection profile with normal load.
+flow_dos_red_icmp | The same for ICMP. | Compare the limits of the zone protection profile with normal load.
+flow_dos_pf_ipspoof | The source address does not belong behind the interface it came from. | Check for forged addresses, and for traffic that takes another way back.
+flow_dos_pf_strictip | The source or destination address is not a valid one for this packet. | Look at who sends it.
+flow_dos_pf_ipfrag | A fragment was dropped because the zone protection profile forbids fragments. | Find out why packets are too large, often because of tunnels.
+flow_dos_pbp_drop | A session filled the packet buffers and was slowed down. | See which session it is: 'show session packet-buffer-protection'.
+flow_dos_pbp_block_host | An address filled the packet buffers and is blocked for a while. | Look for the address in the threat log.
+flow_action_close | A session was reset because of a rule or profile. | Usually intended.
+flow_tunnel_decap_err | A packet from a tunnel could not be unpacked. | Compare the settings of both ends, and look for renewals that failed.
+flow_tunnel_encap_resolve | A packet waits for a tunnel that is not up yet. | Check the tunnel, phase 1 first.
+flow_tunnel_natt_nomatch | An encapsulated packet matches no tunnel. | The other end still uses keys this one has forgotten. Renew the tunnel.
+flow_ipfrag_recv | Fragments arrive. | Many of them slow the firewall down. Lower the maximum segment size on tunnels.
+tcp_drop_out_of_wnd | A TCP packet was outside of what the receiver had offered. | Look for packets that take different paths, or devices that alter sequence numbers.
+tcp_out_of_sync | The firewall lost track of a TCP connection. | Usually because it sees only one direction.
+tcp_exceed_flow_seg_limit | Too many packets of one connection arrived out of order. | Look for loss or uneven paths before the firewall.
+tcp_drop_packet | A TCP packet was dropped while being inspected. | See together with the other counters of TCP.
+nat_dynamic_port_xlat_failed | No port was free for a new translation. | Add addresses to the pool, or raise the oversubscription of the rule.
+session_discard | The session is kept only to drop its packets. | Normal after a rule or profile has refused it.
+ctd_exceed_queue_limit | Packets waited too long for inspection. | See whether the data plane is busy.
+ctd_appid_reassign | The application changed while the connection was open. | Normal. A rule must allow the new application as well.
+appid_unknown_tcp | A connection matched no known application. | Capture it, then create a custom application or an override.
+appid_unknown_udp | The same for UDP. | Capture it, then create a custom application or an override.
+proxy_decrypt_cert_validation_overall | Certificates of servers were checked for decryption. | Normal while decrypting.
+proxy_decrypt_error_overall | A connection could not be decrypted. | The decryption log names the server and the reason.
+pkt_alloc_failure | There was no memory left for a packet. | Packet buffers are used up. This needs attention now.
+log_traffic_cnt | Traffic logs were written. | Many small logs load the management plane. Log at the end of sessions only.
+uid_ipinfo_rcv | The data plane asked who is behind an address. | Many of them mean that addresses have no known user.

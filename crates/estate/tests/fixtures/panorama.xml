@@ -1,0 +1,61 @@
+<response status="success"><result>
+<config version="11.1.0">
+  <mgt-config><devices>
+    <entry name="000000000701"><hostname>branch-fw-a</hostname></entry>
+    <entry name="000000000702"/>
+  </devices></mgt-config>
+  <shared>
+    <address>
+      <entry name="dns"><ip-netmask>10.0.0.53</ip-netmask></entry>
+      <entry name="server"><ip-netmask>10.0.0.1</ip-netmask></entry>
+    </address>
+    <pre-rulebase><security><rules><entry name="shared-pre"><from><member>any</member></from><to><member>any</member></to><source><member>any</member></source><destination><member>dns</member></destination><application><member>dns</member></application><service><member>application-default</member></service><action>allow</action></entry></rules></security></pre-rulebase>
+    <post-rulebase>
+      <security><rules><entry name="shared-post"><from><member>any</member></from><to><member>any</member></to><source><member>any</member></source><destination><member>any</member></destination><application><member>any</member></application><service><member>any</member></service><action>deny</action></entry></rules></security>
+      <default-security-rules><rules><entry name="interzone-default"><action>drop</action><log-end>yes</log-end></entry></rules></default-security-rules>
+    </post-rulebase>
+  </shared>
+  <devices><entry name="localhost.localdomain">
+    <deviceconfig><system><hostname>lab-panorama</hostname></system></deviceconfig>
+    <template>
+      <entry name="base">
+        <variable><entry name="$dns-ip"><type><ip-netmask>10.0.0.53</ip-netmask></type></entry><entry name="$lan"><type><ip-netmask>192.168.1.1/24</ip-netmask></type></entry></variable>
+        <config><devices><entry name="localhost.localdomain">
+          <network>
+            <interface><ethernet>
+              <entry name="ethernet1/1"><layer3><ip><entry name="198.51.100.2/30"/></ip></layer3></entry>
+              <entry name="ethernet1/2"><layer3><ip><entry name="$lan"/></ip></layer3></entry>
+            </ethernet></interface>
+            <virtual-router><entry name="default"><interface><member>ethernet1/1</member><member>ethernet1/2</member></interface></entry></virtual-router>
+          </network>
+          <vsys><entry name="vsys1"><zone>
+            <entry name="untrust"><network><layer3><member>ethernet1/1</member></layer3></network></entry>
+            <entry name="trust"><network><layer3><member>ethernet1/2</member></layer3></network></entry>
+          </zone></entry></vsys>
+        </entry></devices></config>
+      </entry>
+      <entry name="site"><config><devices><entry name="localhost.localdomain"><network><interface><ethernet>
+        <entry name="ethernet1/1"><layer3><ip><entry name="203.0.113.9/30"/></ip></layer3></entry>
+      </ethernet></interface></network></entry></devices></config></entry>
+    </template>
+    <template-stack><entry name="branch-stack">
+      <templates><member>site</member><member>base</member><member>missing-one</member></templates>
+      <devices>
+        <entry name="000000000701"><variable><entry name="$lan"><type><ip-netmask>10.77.0.1/24</ip-netmask></type></entry></variable></entry>
+        <entry name="000000000702"/>
+      </devices>
+    </entry></template-stack>
+    <device-group>
+      <entry name="branches">
+        <devices><entry name="000000000701"/><entry name="000000000702"><vsys><entry name="vsys1"/><entry name="vsys2"/></vsys></entry></devices>
+        <address><entry name="server"><ip-netmask>10.77.0.10</ip-netmask></entry><entry name="dns"><ip-netmask>10.77.0.53</ip-netmask></entry></address>
+        <pre-rulebase><security><rules><entry name="branch-pre"><from><member>trust</member></from><to><member>untrust</member></to><source><member>server</member></source><destination><member>any</member></destination><application><member>any</member></application><service><member>any</member></service><action>allow</action><target><devices><entry name="000000000702"/></devices><negate>yes</negate></target></entry></rules></security></pre-rulebase>
+      </entry>
+      <entry name="field"><address><entry name="regional"><ip-netmask>10.70.0.0/16</ip-netmask></entry></address></entry>
+    </device-group>
+  </entry></devices>
+  <readonly><devices><entry name="localhost.localdomain"><device-group>
+    <entry name="branches"><id>12</id><parent-dg>field</parent-dg></entry>
+    <entry name="field"><id>11</id></entry>
+  </device-group></entry></devices></readonly>
+</config></result></response>

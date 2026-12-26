@@ -1,0 +1,16 @@
+# PAN-OS releases: release | published | end of standard support | end of extended support
+# Source: https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary
+# Read on 2026-12-22. Hardware whose last supported release this is may have later dates.
+12.2 | 2026-07-30 | 2029-07-30 | 2030-07-30
+12.1 | 2025-08-28 | 2028-08-28 | 2029-08-28
+11.2 | 2024-05-02 | 2027-05-02 | 2027-08-31
+11.1 | 2023-11-03 | 2027-05-03 | 2027-08-31
+11.0 | 2022-11-17 | 2024-11-17 |
+10.2 | 2022-02-27 | 2025-08-27 | 2027-03-31
+10.1 | 2021-05-31 | 2024-12-01 | 2026-03-31
+10.0 | 2020-07-16 | 2022-07-16 |
+9.1 | 2019-12-13 | 2024-06-30 |
+9.0 | 2019-02-06 | 2022-03-01 |
+8.1 | 2018-03-01 | 2022-03-01 |
+8.0 | 2017-01-29 | 2019-10-31 |
+7.1 | 2016-03-29 | 2020-06-30 |

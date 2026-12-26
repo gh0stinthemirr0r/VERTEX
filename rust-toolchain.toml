@@ -1,0 +1,6 @@
+# The version everything was tested with. A newer one may warn about more, and
+# warnings fail the checks.
+[toolchain]
+channel = "1.98.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

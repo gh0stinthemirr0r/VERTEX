@@ -1,0 +1,38 @@
+[package]
+name = "vertex-lab"
+description = "A simulated Panorama and firewalls that answer the real XML API"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+vertex-net.workspace = true
+vertex-xml.workspace = true
+vertex-estate.workspace = true
+vertex-engine.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+thiserror.workspace = true
+etherparse.workspace = true
+flate2.workspace = true
+jiff.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+rustls.workspace = true
+rcgen.workspace = true
+russh.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+http-body-util.workspace = true
+tar.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+vertex-panos.workspace = true
+secrecy.workspace = true

@@ -1,62 +1,15 @@
-## Description
+## What changes, and why
 
-<!-- Provide a brief description of what this PR does -->
+<!-- For a fault: what happened, and what happens now. -->
 
-## Type of Change
+## How it was tried
 
-<!-- Mark the relevant option with [x] -->
+<!-- Which tests cover it? What did you look at in the lab, or on which release of PAN-OS? -->
 
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
-- [ ] Refactoring (no functional changes)
-- [ ] Performance improvement
-- [ ] Test updates
+## Before it is merged
 
-## Related Issues
-
-<!-- Link any related issues here using "Closes #123" or "Fixes #123" syntax -->
-
-## Changes Made
-
-<!-- List the specific changes made in this PR -->
-
--
--
--
-
-## Testing
-
-<!-- Describe the testing you've done -->
-
-- [ ] Unit tests added/updated
-- [ ] Integration tests added/updated
-- [ ] Manual testing performed
-
-### Test Instructions
-
-<!-- Provide steps to test this change -->
-
-1.
-2.
-3.
-
-## Screenshots
-
-<!-- If applicable, add screenshots to help explain your changes -->
-
-## Checklist
-
-- [ ] My code follows the project's coding style
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
-- [ ] Any dependent changes have been merged and published
-
-## Additional Notes
-
-<!-- Add any additional notes or context about the PR -->
+- [ ] `cargo fmt`, `cargo clippy --all-targets` and `cargo test` are clean
+- [ ] `npm run check`, `npm run lint` and `npm test` in `ui/` are clean
+- [ ] The contract was written anew if a request or its types changed
+- [ ] `python scripts/private_data.py` finds nothing
+- [ ] The documentation still says what the program does

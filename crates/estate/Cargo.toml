@@ -1,0 +1,20 @@
+[package]
+name = "vertex-estate"
+description = "The PAN-OS domain model every VERTEX engine reads"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+vertex-net.workspace = true
+vertex-xml.workspace = true
+serde.workspace = true
+rustc-hash.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true
+
+[lints]
+workspace = true

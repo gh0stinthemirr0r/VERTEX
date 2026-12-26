@@ -1,0 +1,33 @@
+[package]
+name = "vertex-diag"
+description = "Health checks, state comparison, guided procedures and support files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+vertex-net.workspace = true
+vertex-panos.workspace = true
+vertex-signal.workspace = true
+vertex-xml.workspace = true
+flate2.workspace = true
+futures.workspace = true
+jiff.workspace = true
+parking_lot.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+vertex-lab.workspace = true
+secrecy.workspace = true
+tempfile.workspace = true
+tokio.workspace = true

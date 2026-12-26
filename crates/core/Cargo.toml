@@ -1,0 +1,53 @@
+[package]
+name = "vertex-core"
+description = "The application behind the window, the command line and the browser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aws-lc-rs.workspace = true
+base64.workspace = true
+blake3.workspace = true
+flate2.workspace = true
+futures.workspace = true
+hex.workspace = true
+jiff.workspace = true
+parking_lot.workspace = true
+rayon.workspace = true
+regex.workspace = true
+rustc-hash.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+vertex-diag.workspace = true
+vertex-engine.workspace = true
+vertex-estate.workspace = true
+vertex-lab.workspace = true
+vertex-net.workspace = true
+vertex-panos.workspace = true
+vertex-report.workspace = true
+vertex-signal.workspace = true
+vertex-store.workspace = true
+vertex-term.workspace = true
+vertex-tools.workspace = true
+vertex-vault.workspace = true
+vertex-xml.workspace = true
+zeroize.workspace = true
+
+[build-dependencies]
+flate2.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

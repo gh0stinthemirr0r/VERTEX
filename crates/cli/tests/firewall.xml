@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<config version="11.1.0" detail-version="11.1.0">
+  <devices><entry name="localhost.localdomain">
+    <deviceconfig><system><hostname>edge</hostname></system></deviceconfig>
+    <network>
+      <interface><ethernet>
+        <entry name="ethernet1/1"><layer3><ip><entry name="203.0.113.2/24"/></ip></layer3></entry>
+        <entry name="ethernet1/2"><layer3><ip><entry name="10.1.10.1/24"/></ip></layer3></entry>
+        <entry name="ethernet1/3"><layer3><ip><entry name="10.1.99.1/24"/></ip></layer3></entry>
+      </ethernet></interface>
+      <virtual-router><entry name="default">
+        <interface><member>ethernet1/1</member><member>ethernet1/2</member><member>ethernet1/3</member></interface>
+        <routing-table><ip><static-route><entry name="out">
+          <destination>0.0.0.0/0</destination><nexthop><ip-address>203.0.113.1</ip-address></nexthop>
+          <interface>ethernet1/1</interface>
+        </entry></static-route></ip></routing-table>
+      </entry></virtual-router>
+    </network>
+    <vsys><entry name="vsys1">
+      <import><network><interface><member>ethernet1/1</member><member>ethernet1/2</member><member>ethernet1/3</member></interface></network></import>
+      <zone>
+        <entry name="outside"><network><layer3><member>ethernet1/1</member></layer3></network></entry>
+        <entry name="inside"><network><layer3><member>ethernet1/2</member></layer3></network></entry>
+        <entry name="guest"><network><layer3><member>ethernet1/3</member></layer3></network></entry>
+      </zone>
+      <rulebase><security><rules>
+        <entry name="Browsing">
+          <from><member>inside</member><member>guest</member></from><to><member>outside</member></to>
+          <source><member>any</member></source><destination><member>any</member></destination>
+          <source-user><member>any</member></source-user><category><member>any</member></category>
+          <application><member>ssl</member><member>web-browsing</member></application>
+          <service><member>application-default</member></service>
+          <action>allow</action><log-end>yes</log-end>
+        </entry>
+        <entry name="Browsing again">
+          <from><member>inside</member></from><to><member>outside</member></to>
+          <source><member>10.1.10.7</member></source><destination><member>any</member></destination>
+          <source-user><member>any</member></source-user><category><member>any</member></category>
+          <application><member>ssl</member></application>
+          <service><member>application-default</member></service>
+          <action>allow</action><log-end>yes</log-end>
+        </entry>
+      </rules></security></rulebase>
+    </entry></vsys>
+  </entry></devices>
+</config>

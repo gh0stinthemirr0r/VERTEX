@@ -1,52 +1,36 @@
 ---
-name: Bug Report
-about: Create a report to help us improve
-title: '[BUG] '
-labels: bug, needs-triage
+name: Something is wrong
+about: A fault, a wrong answer, or something that is hard to understand
+title: ''
+labels: bug
 assignees: ''
 ---
 
-## Bug Description
+<!--
+This is public. Please leave out names of organisations, public addresses,
+serial numbers, keys and real configurations. A few lines of made-up
+configuration that show the same are worth more than a real one.
+Weaknesses in security: please report them as SECURITY.md says instead.
+-->
 
-<!-- A clear and concise description of what the bug is -->
+**What happened**
 
-## Steps to Reproduce
+**What you expected**
 
-1. Go to '...'
-2. Click on '...'
-3. Scroll down to '...'
-4. See error
+**How to get there**
 
-## Expected Behavior
+1.
 
-<!-- A clear and concise description of what you expected to happen -->
+**Does it happen in the lab as well?** <!-- Connections > Lab, or `vertex lab` -->
 
-## Actual Behavior
+**Versions**
 
-<!-- A clear and concise description of what actually happened -->
+- VERTEX: <!-- Settings > Data and version -->
+- Operating system:
+- PAN-OS or Panorama, if one was involved:
 
-## Screenshots
-
-<!-- If applicable, add screenshots to help explain your problem -->
-
-## Environment
-
-- **OS**: [e.g., Windows 11, macOS 14, Ubuntu 22.04]
-- **VORTEX Version**: [e.g., 1.0.0]
-- **Connected Platform**: [e.g., Panorama, ISE, Catalyst Center, Mist]
-
-## Logs
-
-<!-- If applicable, include relevant log output (redact sensitive information) -->
+**From the log** <!-- The newest file under logs/ in the folder that Settings > Data and version shows -->
 
 ```
-Paste logs here
+
 ```
-
-## Additional Context
-
-<!-- Add any other context about the problem here -->
-
-## Possible Solution
-
-<!-- If you have suggestions on how to fix this, please describe -->

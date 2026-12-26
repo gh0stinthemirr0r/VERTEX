@@ -1,0 +1,363 @@
+# VERTEX built-in application catalogue.
+#
+# A compact, independently written table of common App-IDs: enough to reason
+# about `application-default` offline. When VERTEX is connected to a device it
+# reads that device's own content instead, which is always authoritative.
+#
+# name | category | subcategory | technology | risk | default ports | container | traits
+# traits: t tunnels other applications, f transfers files, e evasive,
+#         r remote access, c cleartext credentials or legacy protocol
+# An empty port column means the application has no fixed default.
+
+# ---- infrastructure ---------------------------------------------------------
+dns                    | networking | infrastructure | network-protocol | 3 | tcp/53 udp/53 | | t
+dns-base               | networking | infrastructure | network-protocol | 3 | tcp/53 udp/53 | dns | t
+dns-over-https         | networking | encrypted-tunnel | browser-based | 4 | tcp/443 | dns | te
+dns-over-tls           | networking | encrypted-tunnel | client-server | 4 | tcp/853 | dns | te
+dhcp                   | networking | infrastructure | client-server | 2 | udp/67,68 | |
+dhcpv6                 | networking | infrastructure | client-server | 2 | udp/546,547 | |
+ntp                    | networking | infrastructure | client-server | 2 | udp/123 | |
+ntp-base               | networking | infrastructure | client-server | 2 | udp/123 | ntp |
+snmp                   | networking | infrastructure | client-server | 2 | tcp/161 udp/161 | |
+snmp-base              | networking | infrastructure | client-server | 2 | tcp/161 udp/161 | snmp |
+snmpv1                 | networking | infrastructure | client-server | 3 | tcp/161 udp/161 | snmp | c
+snmpv2                 | networking | infrastructure | client-server | 3 | tcp/161 udp/161 | snmp | c
+snmpv3                 | networking | infrastructure | client-server | 2 | tcp/161 udp/161 | snmp |
+snmp-trap              | networking | infrastructure | client-server | 2 | tcp/162 udp/162 | |
+syslog                 | business-systems | management | client-server | 2 | tcp/514,6514 udp/514 | |
+netflow                | networking | infrastructure | client-server | 1 | udp/2055,4739,9995 | |
+stun                   | networking | infrastructure | client-server | 3 | tcp/3478 udp/3478 | |
+upnp                   | networking | infrastructure | network-protocol | 3 | tcp/2869 udp/1900 | |
+mdns                   | networking | infrastructure | network-protocol | 2 | udp/5353 | |
+llmnr                  | networking | infrastructure | network-protocol | 3 | udp/5355 | |
+time                   | networking | infrastructure | client-server | 1 | tcp/37 udp/37 | |
+wake-on-lan            | networking | infrastructure | network-protocol | 1 | udp/7,9 | |
+teredo                 | networking | encrypted-tunnel | network-protocol | 4 | udp/3544 | | te
+
+# ---- routing and transport --------------------------------------------------
+bgp                    | networking | routing | network-protocol | 2 | tcp/179 | |
+ospfigp                | networking | routing | network-protocol | 1 | ospf | |
+eigrp                  | networking | routing | network-protocol | 1 | eigrp | |
+rip                    | networking | routing | network-protocol | 1 | udp/520 | |
+ripng                  | networking | routing | network-protocol | 1 | udp/521 | |
+pim                    | networking | routing | network-protocol | 1 | pim | |
+igmp                   | networking | routing | network-protocol | 1 | igmp | |
+vrrp                   | networking | routing | network-protocol | 1 | vrrp | |
+hsrp                   | networking | routing | network-protocol | 1 | udp/1985 | |
+bfd                    | networking | routing | network-protocol | 1 | udp/3784,3785,4784 | |
+ldp                    | networking | routing | network-protocol | 1 | tcp/646 udp/646 | |
+icmp                   | networking | ip-protocol | network-protocol | 3 | icmp | | t
+ping                   | networking | ip-protocol | network-protocol | 2 | icmp icmp6 | |
+traceroute             | networking | ip-protocol | network-protocol | 2 | icmp udp/33434-33534 | |
+ipv6-icmp              | networking | ip-protocol | network-protocol | 2 | icmp6 | |
+gre                    | networking | encrypted-tunnel | network-protocol | 3 | gre | | t
+ip-in-ip               | networking | encrypted-tunnel | network-protocol | 3 | ipip | | t
+etherip                | networking | encrypted-tunnel | network-protocol | 3 | 97 | | t
+vxlan                  | networking | encrypted-tunnel | network-protocol | 3 | udp/4789 | | t
+
+# ---- tunnels and VPN --------------------------------------------------------
+ipsec                  | networking | encrypted-tunnel | network-protocol | 2 | udp/500,4500 esp ah | | t
+ike                    | networking | encrypted-tunnel | client-server | 2 | udp/500,4500 | ipsec | t
+ipsec-esp              | networking | encrypted-tunnel | network-protocol | 2 | esp | ipsec | t
+ipsec-ah               | networking | encrypted-tunnel | network-protocol | 2 | ah | ipsec | t
+ipsec-esp-udp          | networking | encrypted-tunnel | client-server | 2 | udp/4500,4501 | ipsec | t
+ciscovpn               | networking | encrypted-tunnel | client-server | 3 | tcp/10000 udp/500,4500,10000 | ipsec | t
+l2tp                   | networking | encrypted-tunnel | client-server | 2 | udp/1701 | | t
+pptp                   | networking | encrypted-tunnel | network-protocol | 3 | tcp/1723 gre | | tc
+open-vpn               | networking | encrypted-tunnel | client-server | 3 | tcp/1194,443 udp/1194 | | te
+wireguard              | networking | encrypted-tunnel | client-server | 4 | udp/51820 | | te
+panos-global-protect   | networking | encrypted-tunnel | client-server | 1 | tcp/443 udp/4501 | | t
+ssl                    | networking | encrypted-tunnel | browser-based | 4 | tcp/443 | | te
+quic                   | networking | encrypted-tunnel | network-protocol | 1 | udp/443,80 | | te
+quic-base              | networking | encrypted-tunnel | network-protocol | 1 | udp/443,80 | quic | te
+tor                    | networking | encrypted-tunnel | client-server | 5 | | | te
+ultrasurf              | networking | encrypted-tunnel | client-server | 5 | | | te
+psiphon                | networking | encrypted-tunnel | client-server | 5 | | | te
+hotspot-shield         | networking | encrypted-tunnel | client-server | 5 | | | te
+nord-vpn               | networking | encrypted-tunnel | client-server | 5 | | | te
+expressvpn             | networking | encrypted-tunnel | client-server | 5 | | | te
+socks                  | networking | proxy | network-protocol | 5 | tcp/1080 udp/1080 | | te
+http-proxy             | networking | proxy | browser-based | 5 | tcp/3128,8080,80 | | te
+cgiproxy               | networking | proxy | browser-based | 5 | tcp/80,443 | | te
+
+# ---- remote access ----------------------------------------------------------
+ssh                    | networking | encrypted-tunnel | client-server | 4 | tcp/22 | | tfr
+ssh-tunnel             | networking | encrypted-tunnel | client-server | 5 | tcp/22 | | ter
+telnet                 | networking | remote-access | client-server | 4 | tcp/23 | | rc
+rlogin                 | networking | remote-access | client-server | 4 | tcp/513 | | rc
+rsh                    | networking | remote-access | client-server | 4 | tcp/514 | | rc
+rexec                  | networking | remote-access | client-server | 4 | tcp/512 | | rc
+ms-rdp                 | networking | remote-access | client-server | 4 | tcp/3389 udp/3389 | | rf
+vnc                    | networking | remote-access | client-server | 5 | tcp/5900-5910,5800 | | rc
+vnc-base               | networking | remote-access | client-server | 5 | tcp/5900-5910,5800 | vnc | rc
+x11                    | networking | remote-access | client-server | 4 | tcp/6000-6063 | | rc
+xdmcp                  | networking | remote-access | client-server | 4 | udp/177 | | rc
+citrix                 | networking | remote-access | client-server | 3 | tcp/1494,2598 | | r
+vmware-view            | networking | remote-access | client-server | 3 | tcp/4172,443 udp/4172 | | r
+teamviewer             | networking | remote-access | client-server | 5 | tcp/5938,443,80 | | ref
+teamviewer-base        | networking | remote-access | client-server | 5 | tcp/5938,443,80 | teamviewer | ref
+anydesk                | networking | remote-access | client-server | 5 | tcp/7070,443,80 | | ref
+splashtop-remote       | networking | remote-access | client-server | 5 | tcp/6783-6785,443 | | ref
+logmein                | networking | remote-access | client-server | 5 | tcp/443,80 | | ref
+gotomypc               | networking | remote-access | client-server | 5 | tcp/443,80,8200 | | ref
+screenconnect          | networking | remote-access | client-server | 5 | tcp/8040,8041,443 | | ref
+bomgar                 | networking | remote-access | client-server | 4 | tcp/443,8200 | | r
+radmin                 | networking | remote-access | client-server | 5 | tcp/4899 | | r
+pcanywhere             | networking | remote-access | client-server | 5 | tcp/5631 udp/5632 | | rc
+winrm                  | business-systems | management | client-server | 4 | tcp/5985,5986 | | r
+
+# ---- authentication and directory -------------------------------------------
+ldap                   | business-systems | auth-service | client-server | 2 | tcp/389,3268,636,3269 udp/389 | | c
+kerberos               | business-systems | auth-service | client-server | 2 | tcp/88,464,749 udp/88,464 | |
+radius                 | business-systems | auth-service | client-server | 2 | tcp/1812,1813 udp/1812,1813,1645,1646 | |
+tacacs-plus            | business-systems | auth-service | client-server | 2 | tcp/49 udp/49 | |
+active-directory       | business-systems | auth-service | client-server | 2 | tcp/135,389,445,49152-65535 udp/389 | |
+active-directory-base  | business-systems | auth-service | client-server | 2 | tcp/135,389,445,49152-65535 udp/389 | active-directory |
+ms-netlogon            | business-systems | auth-service | client-server | 2 | tcp/135,445,49152-65535 | |
+okta                   | business-systems | auth-service | browser-based | 2 | tcp/443,80 | |
+duo                    | business-systems | auth-service | browser-based | 1 | tcp/443 | |
+ocsp                   | networking | infrastructure | client-server | 1 | tcp/80 | |
+crl                    | networking | infrastructure | client-server | 1 | tcp/80 | |
+
+# ---- Windows and file services ----------------------------------------------
+ms-ds-smb              | business-systems | storage-backup | client-server | 4 | tcp/445,139 | | f
+ms-ds-smb-base         | business-systems | storage-backup | client-server | 3 | tcp/445,139 | ms-ds-smb | f
+ms-ds-smbv1            | business-systems | storage-backup | client-server | 5 | tcp/445,139 | ms-ds-smb | fc
+ms-ds-smbv2            | business-systems | storage-backup | client-server | 3 | tcp/445,139 | ms-ds-smb | f
+ms-ds-smbv3            | business-systems | storage-backup | client-server | 2 | tcp/445,139 | ms-ds-smb | f
+msrpc                  | networking | infrastructure | network-protocol | 3 | tcp/135,49152-65535 | |
+msrpc-base             | networking | infrastructure | network-protocol | 3 | tcp/135,49152-65535 | msrpc |
+netbios-ns             | networking | infrastructure | network-protocol | 3 | tcp/137 udp/137 | | c
+netbios-dg             | networking | infrastructure | network-protocol | 3 | udp/138 | | c
+netbios-ss             | networking | infrastructure | network-protocol | 3 | tcp/139 | | c
+ms-wmi                 | business-systems | management | client-server | 4 | tcp/135,49152-65535 | | r
+ms-update              | business-systems | software-update | client-server | 3 | tcp/80,443 | |
+ms-sms                 | business-systems | management | client-server | 3 | tcp/80,443,2701,10123 | |
+nfs                    | business-systems | storage-backup | client-server | 3 | tcp/2049 udp/2049 | | fc
+portmapper             | networking | infrastructure | network-protocol | 3 | tcp/111 udp/111 | |
+iscsi                  | business-systems | storage-backup | client-server | 2 | tcp/3260 | |
+afp                    | business-systems | storage-backup | client-server | 3 | tcp/548 | | f
+ftp                    | general-internet | file-sharing | client-server | 5 | tcp/21 | | fc
+tftp                   | networking | infrastructure | client-server | 3 | udp/69 | | fc
+rsync                  | business-systems | storage-backup | client-server | 3 | tcp/873 | | f
+lpd                    | business-systems | general-business | client-server | 2 | tcp/515 | |
+ipp                    | business-systems | general-business | client-server | 2 | tcp/631 udp/631 | |
+hp-jetdirect           | business-systems | general-business | client-server | 2 | tcp/9100 | |
+
+# ---- database ---------------------------------------------------------------
+mssql-db               | business-systems | database | client-server | 2 | tcp/1433 | |
+mssql-db-base          | business-systems | database | client-server | 2 | tcp/1433 | mssql-db |
+mssql-db-encrypted     | business-systems | database | client-server | 1 | tcp/1433 | mssql-db |
+mssql-db-unencrypted   | business-systems | database | client-server | 2 | tcp/1433 | mssql-db |
+mssql-mon              | business-systems | database | client-server | 2 | udp/1434 | |
+mysql                  | business-systems | database | client-server | 2 | tcp/3306 | |
+postgres               | business-systems | database | client-server | 2 | tcp/5432 | |
+oracle                 | business-systems | database | client-server | 2 | tcp/1521,1526 | |
+db2                    | business-systems | database | client-server | 2 | tcp/523,50000 udp/523 | |
+sybase                 | business-systems | database | client-server | 2 | tcp/5000,2638 | |
+informix               | business-systems | database | client-server | 2 | tcp/1526,9088 | |
+mongodb                | business-systems | database | client-server | 3 | tcp/27017-27019 | |
+mongodb-base           | business-systems | database | client-server | 3 | tcp/27017-27019 | mongodb |
+redis                  | business-systems | database | client-server | 3 | tcp/6379 | |
+redis-base             | business-systems | database | client-server | 3 | tcp/6379 | redis |
+cassandra              | business-systems | database | client-server | 2 | tcp/7000,7001,7199,9042,9160 | |
+elasticsearch          | business-systems | database | client-server | 3 | tcp/9200,9300 | |
+memcache               | business-systems | database | client-server | 3 | tcp/11211 udp/11211 | |
+couchbase              | business-systems | database | client-server | 2 | tcp/8091-8096,11210,11211 | |
+sap                    | business-systems | erp-crm | client-server | 2 | tcp/3200-3299,3300-3399,3600 | |
+
+# ---- mail -------------------------------------------------------------------
+smtp                   | collaboration | email | client-server | 5 | tcp/25,587 | | fc
+smtp-base              | collaboration | email | client-server | 5 | tcp/25,587 | smtp | fc
+smtp-tls               | collaboration | email | client-server | 3 | tcp/25,465,587 | smtp | f
+pop3                   | collaboration | email | client-server | 4 | tcp/110,995 | | fc
+imap                   | collaboration | email | client-server | 4 | tcp/143,993 | | fc
+ms-exchange            | collaboration | email | client-server | 4 | tcp/135,49152-65535 | | f
+ms-exchange-admin-center | collaboration | email | browser-based | 2 | tcp/443 | |
+activesync             | collaboration | email | client-server | 3 | tcp/443,80 | | f
+outlook-web            | collaboration | email | browser-based | 4 | tcp/443,80 | | f
+outlook-web-online     | collaboration | email | browser-based | 4 | tcp/443,80 | | f
+gmail                  | collaboration | email | browser-based | 4 | tcp/443,80 | | f
+gmail-base             | collaboration | email | browser-based | 4 | tcp/443,80 | gmail | f
+
+# ---- web --------------------------------------------------------------------
+web-browsing           | general-internet | internet-utility | browser-based | 4 | tcp/80 | | tf
+websocket              | general-internet | internet-utility | browser-based | 3 | tcp/80,443 | | t
+webdav                 | general-internet | file-sharing | browser-based | 5 | tcp/80,443 | | f
+soap                   | business-systems | software-development | browser-based | 1 | tcp/80,443 | |
+json-rpc               | business-systems | software-development | browser-based | 1 | tcp/80,443 | |
+grpc-base              | business-systems | software-development | client-server | 2 | tcp/443,50051 | |
+http-video             | media | photo-video | browser-based | 5 | tcp/80 | |
+http-audio             | media | audio-streaming | browser-based | 4 | tcp/80 | |
+rss                    | general-internet | internet-utility | client-server | 2 | tcp/80,443 | |
+google-base            | general-internet | internet-utility | browser-based | 4 | tcp/80,443 | |
+google-analytics       | general-internet | internet-utility | browser-based | 2 | tcp/80,443 | |
+google-maps            | general-internet | internet-utility | browser-based | 2 | tcp/80,443 | |
+google-play            | general-internet | internet-utility | browser-based | 4 | tcp/80,443,5228 | | f
+google-update          | business-systems | software-update | client-server | 2 | tcp/80,443 | |
+apple-update           | business-systems | software-update | client-server | 2 | tcp/80,443 | |
+apple-push-notifications | general-internet | internet-utility | client-server | 1 | tcp/5223,443,2195-2197 | |
+windows-push-notifications | general-internet | internet-utility | client-server | 1 | tcp/443 | |
+yum                    | business-systems | software-update | client-server | 2 | tcp/80,443 | |
+apt-get                | business-systems | software-update | client-server | 2 | tcp/80,443 | |
+
+# ---- voice, video and conferencing -------------------------------------------
+sip                    | collaboration | voip-video | peer-to-peer | 4 | tcp/5060,5061 udp/5060 | |
+sccp                   | collaboration | voip-video | client-server | 2 | tcp/2000,2443 | |
+h.323                  | collaboration | voip-video | client-server | 2 | tcp/1720 udp/1719 | |
+mgcp                   | collaboration | voip-video | client-server | 2 | udp/2427,2727 | |
+rtp                    | collaboration | voip-video | client-server | 2 | | |
+rtp-base               | collaboration | voip-video | client-server | 2 | | rtp |
+rtcp                   | collaboration | voip-video | client-server | 1 | | |
+rtsp                   | media | photo-video | client-server | 3 | tcp/554 | |
+ms-teams               | collaboration | internet-conferencing | client-server | 3 | tcp/443,80 udp/3478-3481 | | f
+ms-teams-audio-video   | collaboration | voip-video | client-server | 2 | tcp/443 udp/3478-3481 | ms-teams |
+skype                  | collaboration | voip-video | peer-to-peer | 5 | tcp/443,80 udp/3478-3481 | | ef
+ms-lync                | collaboration | voip-video | client-server | 3 | tcp/443,5061 udp/3478 | | f
+zoom                   | collaboration | internet-conferencing | client-server | 3 | tcp/443,8801,8802 udp/8801-8810 | | f
+zoom-base              | collaboration | internet-conferencing | client-server | 3 | tcp/443,8801,8802 udp/8801-8810 | zoom | f
+zoom-meeting           | collaboration | internet-conferencing | client-server | 2 | tcp/443,8801,8802 udp/8801-8810 | zoom |
+webex                  | collaboration | internet-conferencing | browser-based | 3 | tcp/443,80 udp/9000,5004 | | f
+webex-base             | collaboration | internet-conferencing | browser-based | 3 | tcp/443,80 udp/9000,5004 | webex | f
+google-meet            | collaboration | internet-conferencing | browser-based | 2 | tcp/443 udp/19302-19309,3478 | |
+gotomeeting            | collaboration | internet-conferencing | browser-based | 3 | tcp/443,80,8200 | | r
+slack                  | collaboration | instant-messaging | browser-based | 3 | tcp/443,80 | | f
+slack-base             | collaboration | instant-messaging | browser-based | 3 | tcp/443,80 | slack | f
+discord                | collaboration | instant-messaging | client-server | 4 | tcp/443,80 udp/50000-65535 | | f
+whatsapp               | collaboration | instant-messaging | client-server | 4 | tcp/443,80,5222 udp/3478 | | f
+whatsapp-base          | collaboration | instant-messaging | client-server | 4 | tcp/443,80,5222 udp/3478 | whatsapp | f
+telegram               | collaboration | instant-messaging | client-server | 4 | tcp/443,80 | | fe
+signal                 | collaboration | instant-messaging | client-server | 3 | tcp/443,80 udp/3478 | | f
+jabber                 | collaboration | instant-messaging | client-server | 4 | tcp/5222,5223,5269 | | f
+irc                    | collaboration | instant-messaging | client-server | 4 | tcp/6665-6669,6697,7000 | | fc
+
+# ---- business SaaS ----------------------------------------------------------
+ms-office365           | business-systems | office-programs | browser-based | 3 | tcp/443,80 | | f
+ms-office365-base      | business-systems | office-programs | browser-based | 3 | tcp/443,80 | ms-office365 | f
+sharepoint             | collaboration | social-business | browser-based | 4 | tcp/80,443 | | f
+sharepoint-base        | collaboration | social-business | browser-based | 4 | tcp/80,443 | sharepoint | f
+sharepoint-online      | collaboration | social-business | browser-based | 4 | tcp/443,80 | | f
+ms-onedrive            | general-internet | file-sharing | client-server | 4 | tcp/443,80 | | f
+ms-onedrive-base       | general-internet | file-sharing | client-server | 4 | tcp/443,80 | ms-onedrive | f
+azure-storage-accounts | business-systems | storage-backup | browser-based | 3 | tcp/443,80 | | f
+windows-azure          | general-internet | internet-utility | browser-based | 3 | tcp/443,80 | | f
+windows-azure-base     | general-internet | internet-utility | browser-based | 3 | tcp/443,80 | windows-azure | f
+amazon-aws-console     | business-systems | management | browser-based | 2 | tcp/443 | |
+amazon-cloudfront      | general-internet | internet-utility | browser-based | 2 | tcp/80,443 | |
+aws-s3                 | business-systems | storage-backup | browser-based | 4 | tcp/443,80 | | f
+google-docs            | business-systems | office-programs | browser-based | 3 | tcp/443,80 | | f
+google-docs-base       | business-systems | office-programs | browser-based | 3 | tcp/443,80 | google-docs | f
+google-drive-web       | general-internet | file-sharing | browser-based | 5 | tcp/443,80 | | f
+google-cloud-storage   | business-systems | storage-backup | browser-based | 3 | tcp/443,80 | | f
+dropbox                | general-internet | file-sharing | client-server | 4 | tcp/443,80 udp/17500 | | f
+dropbox-base           | general-internet | file-sharing | client-server | 4 | tcp/443,80 udp/17500 | dropbox | f
+boxnet                 | general-internet | file-sharing | browser-based | 3 | tcp/443,80 | | f
+boxnet-base            | general-internet | file-sharing | browser-based | 3 | tcp/443,80 | boxnet | f
+wetransfer             | general-internet | file-sharing | browser-based | 5 | tcp/443,80 | | f
+mega                   | general-internet | file-sharing | browser-based | 5 | tcp/443,80 | | fe
+salesforce             | business-systems | erp-crm | browser-based | 2 | tcp/443,80 | | f
+salesforce-base        | business-systems | erp-crm | browser-based | 2 | tcp/443,80 | salesforce | f
+servicenow             | business-systems | management | browser-based | 2 | tcp/443,80 | | f
+servicenow-base        | business-systems | management | browser-based | 2 | tcp/443,80 | servicenow | f
+workday                | business-systems | erp-crm | browser-based | 2 | tcp/443,80 | | f
+workday-base           | business-systems | erp-crm | browser-based | 2 | tcp/443,80 | workday | f
+jira                   | business-systems | software-development | browser-based | 2 | tcp/443,80 | | f
+jira-base              | business-systems | software-development | browser-based | 2 | tcp/443,80 | jira | f
+confluence             | collaboration | social-business | browser-based | 2 | tcp/443,80 | | f
+confluence-base        | collaboration | social-business | browser-based | 2 | tcp/443,80 | confluence | f
+docusign               | business-systems | general-business | browser-based | 2 | tcp/443,80 | | f
+docusign-base          | business-systems | general-business | browser-based | 2 | tcp/443,80 | docusign | f
+adobe-cloud            | business-systems | office-programs | browser-based | 3 | tcp/443,80 | | f
+
+# ---- development and operations ---------------------------------------------
+github                 | business-systems | software-development | browser-based | 3 | tcp/443,80,22 | | f
+github-base            | business-systems | software-development | browser-based | 3 | tcp/443,80,22 | github | f
+gitlab                 | business-systems | software-development | browser-based | 3 | tcp/443,80,22 | | f
+gitlab-base            | business-systems | software-development | browser-based | 3 | tcp/443,80,22 | gitlab | f
+bitbucket              | business-systems | software-development | browser-based | 3 | tcp/443,80,22 | | f
+bitbucket-base         | business-systems | software-development | browser-based | 3 | tcp/443,80,22 | bitbucket | f
+git                    | business-systems | software-development | client-server | 3 | tcp/9418,80,443 | | f
+subversion             | business-systems | software-development | client-server | 2 | tcp/3690 | | f
+docker                 | business-systems | software-development | client-server | 3 | tcp/443,2375,2376 | | f
+kubernetes             | business-systems | software-development | client-server | 3 | tcp/6443,443 | |
+jenkins                | business-systems | software-development | browser-based | 3 | tcp/8080,443 | |
+puppet                 | business-systems | management | client-server | 3 | tcp/8140 | |
+splunk                 | business-systems | management | client-server | 2 | tcp/8000,8088,8089,9997 | |
+zabbix                 | business-systems | management | client-server | 2 | tcp/10050,10051 | |
+prometheus             | business-systems | management | client-server | 1 | tcp/9090 | |
+grafana                | business-systems | management | browser-based | 1 | tcp/3000,443 | |
+vmware                 | business-systems | management | client-server | 3 | tcp/443,902,903 udp/902 | | r
+ipmi                   | business-systems | management | client-server | 4 | udp/623 | | rc
+rabbitmq               | business-systems | software-development | client-server | 2 | tcp/5671,5672,15672 | |
+kafka                  | business-systems | software-development | client-server | 2 | tcp/9092 | |
+mqtt                   | business-systems | software-development | client-server | 2 | tcp/1883,8883 | |
+mqtt-base              | business-systems | software-development | client-server | 2 | tcp/1883,8883 | mqtt |
+nessus                 | business-systems | management | client-server | 3 | tcp/1241,8834 | |
+qualys                 | business-systems | management | client-server | 2 | tcp/443 | |
+crowdstrike            | business-systems | general-business | client-server | 1 | tcp/443 | |
+veeam                  | business-systems | storage-backup | client-server | 2 | tcp/2500-5000,6160-6163,9392 | |
+netbackup              | business-systems | storage-backup | client-server | 2 | tcp/13720-13724,1556 | |
+commvault              | business-systems | storage-backup | client-server | 2 | tcp/8400-8403 | |
+
+# ---- industrial -------------------------------------------------------------
+modbus                 | business-systems | ics-protocols | client-server | 2 | tcp/502 | | c
+modbus-base            | business-systems | ics-protocols | client-server | 2 | tcp/502 | modbus | c
+dnp3                   | business-systems | ics-protocols | client-server | 2 | tcp/20000 udp/20000 | | c
+dnp3-base              | business-systems | ics-protocols | client-server | 2 | tcp/20000 udp/20000 | dnp3 | c
+bacnet                 | business-systems | ics-protocols | client-server | 2 | udp/47808 | | c
+bacnet-base            | business-systems | ics-protocols | client-server | 2 | udp/47808 | bacnet | c
+siemens-s7             | business-systems | ics-protocols | client-server | 2 | tcp/102 | | c
+ethernet-ip            | business-systems | ics-protocols | client-server | 2 | tcp/44818 udp/2222,44818 | | c
+opc-ua                 | business-systems | ics-protocols | client-server | 2 | tcp/4840 | |
+
+# ---- media and social -------------------------------------------------------
+facebook               | collaboration | social-networking | browser-based | 4 | tcp/443,80 | | f
+facebook-base          | collaboration | social-networking | browser-based | 4 | tcp/443,80 | facebook | f
+facebook-chat          | collaboration | instant-messaging | browser-based | 3 | tcp/443,80 | facebook | f
+facebook-posting       | collaboration | social-networking | browser-based | 2 | tcp/443,80 | facebook |
+instagram              | collaboration | social-networking | browser-based | 3 | tcp/443,80 | | f
+instagram-base         | collaboration | social-networking | browser-based | 3 | tcp/443,80 | instagram | f
+twitter                | collaboration | social-networking | browser-based | 3 | tcp/443,80 | | f
+twitter-base           | collaboration | social-networking | browser-based | 3 | tcp/443,80 | twitter | f
+linkedin               | collaboration | social-networking | browser-based | 3 | tcp/443,80 | | f
+linkedin-base          | collaboration | social-networking | browser-based | 3 | tcp/443,80 | linkedin | f
+reddit                 | collaboration | social-networking | browser-based | 3 | tcp/443,80 | | f
+reddit-base            | collaboration | social-networking | browser-based | 3 | tcp/443,80 | reddit | f
+tiktok                 | media | photo-video | client-server | 4 | tcp/443,80 | | f
+tiktok-base            | media | photo-video | client-server | 4 | tcp/443,80 | tiktok | f
+youtube                | media | photo-video | browser-based | 4 | tcp/443,80 udp/443 | | f
+youtube-base           | media | photo-video | browser-based | 4 | tcp/443,80 udp/443 | youtube | f
+netflix                | media | photo-video | browser-based | 3 | tcp/443,80 | |
+netflix-base           | media | photo-video | browser-based | 3 | tcp/443,80 | netflix |
+spotify                | media | audio-streaming | client-server | 3 | tcp/443,80,4070 | |
+twitch                 | media | photo-video | browser-based | 3 | tcp/443,80,1935 | |
+steam                  | media | gaming | client-server | 4 | tcp/443,80,27015-27050 udp/27000-27100 | | f
+bittorrent             | general-internet | file-sharing | peer-to-peer | 5 | | | fe
+
+# ---- generative AI ----------------------------------------------------------
+openai-base            | saas | artificial-intelligence | browser-based | 3 | tcp/443,80 | | f
+openai-chatgpt         | saas | artificial-intelligence | browser-based | 3 | tcp/443,80 | | f
+claude-base            | saas | artificial-intelligence | browser-based | 3 | tcp/443,80 | | f
+google-gemini          | saas | artificial-intelligence | browser-based | 3 | tcp/443,80 | | f
+github-copilot         | saas | artificial-intelligence | client-server | 3 | tcp/443 | | f
+ms-copilot             | saas | artificial-intelligence | browser-based | 3 | tcp/443,80 | | f
+
+# ---- Palo Alto Networks -----------------------------------------------------
+panorama               | business-systems | management | client-server | 1 | tcp/3978,28443,28270 | |
+paloalto-updates       | business-systems | software-update | client-server | 1 | tcp/443 | |
+paloalto-wildfire-cloud | business-systems | management | client-server | 1 | tcp/443 | |
+paloalto-userid-agent  | business-systems | management | client-server | 1 | tcp/5007,5009 | |
+paloalto-shared-services | business-systems | management | client-server | 1 | tcp/443,444 | |
+paloalto-logging-service | business-systems | management | client-server | 1 | tcp/444,3978 | |
+paloalto-dns-security  | business-systems | management | client-server | 1 | tcp/443 | |
+pan-db-cloud           | business-systems | management | client-server | 1 | tcp/443 | |
+cortex-xdr             | business-systems | general-business | client-server | 1 | tcp/443 | |
+
+# ---- catch-all --------------------------------------------------------------
+unknown-tcp            | unknown | unknown | unknown | 1 | | |
+unknown-udp            | unknown | unknown | unknown | 1 | | |
+unknown-p2p            | unknown | unknown | unknown | 2 | | |
+non-syn-tcp            | unknown | unknown | unknown | 1 | | |
+insufficient-data      | unknown | unknown | unknown | 1 | | |
+incomplete             | unknown | unknown | unknown | 1 | | |
+not-applicable         | unknown | unknown | unknown | 1 | | |

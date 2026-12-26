@@ -1,0 +1,47 @@
+[package]
+name = "vertex-cli"
+description = "VERTEX for scripts, pipelines and browsers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "vertex"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anstream.workspace = true
+anstyle.workspace = true
+aws-lc-rs.workspace = true
+base64.workspace = true
+clap.workspace = true
+futures.workspace = true
+hex.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+mimalloc.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+terminal_size.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+unicode-width.workspace = true
+vertex-core.workspace = true
+vertex-net.workspace = true
+vertex-report.workspace = true
+vertex-vault.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+secrecy.workspace = true
+vertex-lab.workspace = true
+vertex-panos.workspace = true

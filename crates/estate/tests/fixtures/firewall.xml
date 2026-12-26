@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<config version="11.1.0" urldb="paloaltonetworks" detail-version="11.1.4">
+  <mgt-config/>
+  <shared>
+    <address>
+      <entry name="corp-dns"><ip-netmask>10.0.0.53/32</ip-netmask></entry>
+      <entry name="web-1"><ip-netmask>192.0.2.10/32</ip-netmask><description>shared copy, hidden by the vsys one</description></entry>
+    </address>
+  </shared>
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig><system><hostname>lab-fw-01</hostname></system></deviceconfig>
+      <network>
+        <interface>
+          <ethernet>
+            <entry name="ethernet1/1"><layer3><ip><entry name="203.0.113.2/29"/></ip><interface-management-profile>ping-only</interface-management-profile></layer3><comment>uplink</comment></entry>
+            <entry name="ethernet1/2"><layer3><units>
+              <entry name="ethernet1/2.10"><tag>10</tag><ip><entry name="10.1.10.1/24"/></ip></entry>
+              <entry name="ethernet1/2.20"><tag>20</tag><ip><entry name="dmz-gateway"/></ip></entry>
+            </units></layer3></entry>
+            <entry name="ethernet1/3"><aggregate-group>ae1</aggregate-group></entry>
+          </ethernet>
+          <aggregate-ethernet><entry name="ae1"><layer3><ip><entry name="10.1.30.1/24"/></ip></layer3></entry></aggregate-ethernet>
+          <tunnel><units><entry name="tunnel.1"><ip><entry name="169.254.10.1/30"/></ip></entry></units></tunnel>
+          <loopback><units/></loopback>
+        </interface>
+        <virtual-router>
+          <entry name="default">
+            <interface><member>ethernet1/1</member><member>ethernet1/2.10</member><member>ethernet1/2.20</member><member>ae1</member><member>tunnel.1</member></interface>
+            <routing-table><ip><static-route>
+              <entry name="internet"><nexthop><ip-address>203.0.113.1</ip-address></nexthop><interface>ethernet1/1</interface><metric>10</metric><destination>0.0.0.0/0</destination><path-monitor><enable>yes</enable></path-monitor></entry>
+              <entry name="branch"><interface>tunnel.1</interface><destination>10.50.0.0/16</destination></entry>
+              <entry name="blackhole"><nexthop><discard/></nexthop><destination>10.0.0.0/8</destination><metric>250</metric></entry>
+              <entry name="broken"><destination>not-a-network</destination></entry>
+            </static-route></ip></routing-table>
+            <protocol>
+              <bgp><enable>yes</enable><router-id>203.0.113.2</router-id><local-as>64512</local-as>
+                <peer-group><entry name="isp"><peer><entry name="isp-a"><peer-as>64500</peer-as><peer-address><ip>203.0.113.1</ip></peer-address></entry></peer></entry></peer-group></bgp>
+              <ospf><enable>no</enable></ospf>
+            </protocol>
+          </entry>
+        </virtual-router>
+        <ike><gateway><entry name="gw-branch"><peer-address><ip>198.51.100.7</ip></peer-address><local-address><interface>ethernet1/1</interface></local-address></entry></gateway></ike>
+        <tunnel><ipsec><entry name="to-branch"><auto-key><ike-gateway><entry name="gw-branch"/></ike-gateway></auto-key><tunnel-interface>tunnel.1</tunnel-interface></entry></ipsec></tunnel>
+      </network>
+      <vsys>
+        <entry name="vsys1">
+          <address>
+            <entry name="web-1"><ip-netmask>10.1.20.11</ip-netmask><tag><member>web</member><member>prod</member></tag></entry>
+            <entry name="web-2"><ip-netmask>10.1.20.12/32</ip-netmask><tag><member>web</member></tag></entry>
+            <entry name="old app"><ip-range>10.1.99.10-10.1.99.20</ip-range></entry>
+            <entry name="saas"><fqdn>app.example.com</fqdn></entry>
+            <entry name="typo"><ip-netmask>10.1.300.1/24</ip-netmask></entry>
+            <entry name="dmz-gateway"><ip-netmask>10.1.20.1/24</ip-netmask></entry>
+          </address>
+          <address-group>
+            <entry name="web-servers"><static><member>web-1</member><member>web-2</member></static></entry>
+            <entry name="prod-web"><dynamic><filter>'web' and 'prod'</filter></dynamic></entry>
+            <entry name="loop-a"><static><member>loop-b</member><member>web-2</member></static></entry>
+            <entry name="loop-b"><static><member>loop-a</member><member>corp-dns</member></static></entry>
+            <entry name="abandoned"><static><member>old app</member></static></entry>
+          </address-group>
+          <service>
+            <entry name="tcp-8443"><protocol><tcp><port>8443</port></tcp></protocol></entry>
+            <entry name="odd-source"><protocol><udp><port>5000</port><source-port>5000</source-port></udp></protocol></entry>
+          </service>
+          <service-group><entry name="web-ports"><members><member>service-https</member><member>tcp-8443</member></members></entry></service-group>
+          <application-group><entry name="office"><members><member>facebook</member><member>ssl</member></members></entry></application-group>
+          <application-filter><entry name="risky-tunnels"><category><member>networking</member></category><evasive>yes</evasive><risk><member>5</member></risk></entry></application-filter>
+          <external-list><entry name="blocklist"><type><ip><url>https://lists.example.com/bad.txt</url></ip></type></entry></external-list>
+          <schedule><entry name="change-window"><schedule-type><non-recurring><member>2025/01/10@22:00-2025/01/11@02:00</member></non-recurring></schedule-type></entry></schedule>
+          <tag><entry name="web"><color>color3</color></entry><entry name="prod"/><entry name="stale"/></tag>
+          <profiles>
+            <custom-url-category><entry name="partners"><list><member>partner.example.com/</member></list></entry></custom-url-category>
+            <url-filtering><entry name="standard-url"><block><member>partners</member></block></entry></url-filtering>
+            <virus><entry name="av-strict"/></virus>
+          </profiles>
+          <profile-group><entry name="standard"><virus><member>av-strict</member></virus><url-filtering><member>standard-url</member></url-filtering></entry></profile-group>
+          <log-settings><profiles><entry name="to-siem"><match-list>
+            <entry name="traffic"><log-type>traffic</log-type><send-syslog><member>siem</member></send-syslog></entry>
+            <entry name="threat"><log-type>threat</log-type></entry>
+          </match-list></entry></profiles></log-settings>
+          <zone>
+            <entry name="untrust"><network><layer3><member>ethernet1/1</member></layer3><zone-protection-profile>edge</zone-protection-profile></network></entry>
+            <entry name="trust"><network><layer3><member>ethernet1/2.10</member><member>ae1</member></layer3></network><enable-user-identification>yes</enable-user-identification></entry>
+            <entry name="dmz"><network><layer3><member>ethernet1/2.20</member></layer3></network></entry>
+            <entry name="vpn"><network><layer3><member>tunnel.1</member></layer3></network></entry>
+          </zone>
+          <rulebase>
+            <security><rules>
+              <entry name="block-known-bad" uuid="11111111-2222-3333-4444-555555555555"><from><member>untrust</member></from><to><member>any</member></to><source><member>blocklist</member></source><destination><member>any</member></destination><application><member>any</member></application><service><member>any</member></service><action>drop</action></entry>
+              <entry name="publish web"><from><member>untrust</member></from><to><member>dmz</member></to><source><member>any</member></source><destination><member>web-servers</member></destination><application><member>ssl</member><member>web-browsing</member></application><service><member>web-ports</member></service><action>allow</action><profile-setting><group><member>standard</member></group></profile-setting><log-setting>to-siem</log-setting><tag><member>web</member></tag></entry>
+              <entry name="temporary"><from><member>trust</member></from><to><member>dmz</member></to><source><member>10.1.10.0/24</member></source><destination><member>prod-web</member></destination><application><member>any</member></application><service><member>application-default</member></service><action>allow</action><schedule>change-window</schedule><log-end>no</log-end></entry>
+              <entry name="ghost-reference"><from><member>trust</member></from><to><member>untrust</member></to><source><member>nobody-defined-this</member></source><destination><member>any</member></destination><application><member>office</member></application><service><member>odd-source</member></service><action>allow</action><disabled>yes</disabled></entry>
+            </rules></security>
+            <nat><rules>
+              <entry name="outbound"><from><member>trust</member></from><to><member>untrust</member></to><source><member>any</member></source><destination><member>any</member></destination><service>any</service><source-translation><dynamic-ip-and-port><interface-address><interface>ethernet1/1</interface></interface-address></dynamic-ip-and-port></source-translation></entry>
+              <entry name="inbound-web"><from><member>untrust</member></from><to><member>untrust</member></to><source><member>any</member></source><destination><member>203.0.113.3</member></destination><service>service-https</service><destination-translation><translated-address>web-1</translated-address><translated-port>8443</translated-port></destination-translation></entry>
+            </rules></nat>
+            <pbf><rules>
+              <entry name="guest-out"><from><zone><member>trust</member></zone></from><source><member>10.1.30.0/24</member></source><destination><member>any</member></destination><application><member>any</member></application><service><member>any</member></service><action><forward><egress-interface>tunnel.1</egress-interface><nexthop><ip-address>169.254.10.2</ip-address></nexthop><monitor><ip-address>8.8.8.8</ip-address></monitor></forward></action></entry>
+            </rules></pbf>
+          </rulebase>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config>

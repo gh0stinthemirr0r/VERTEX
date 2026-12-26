@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VERTEX",
+  "mainBinaryName": "vertex-desktop",
+  "identifier": "com.vertex.app",
+  "build": {
+    "beforeDevCommand": { "script": "npm run dev", "cwd": "../ui" },
+    "devUrl": "http://localhost:5199",
+    "beforeBuildCommand": { "script": "npm run build", "cwd": "../ui" },
+    "frontendDist": "../ui/dist",
+    "removeUnusedCommands": true
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "VERTEX",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "preventOverflow": true,
+        "visible": false,
+        "decorations": false,
+        "backgroundColor": "#0a0f1c",
+        "zoomHotkeysEnabled": false,
+        "browserAcceleratorKeys": false,
+        "generalAutofillEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'none'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob:",
+        "font-src": "'self' data:",
+        "connect-src": "ipc: http://ipc.localhost",
+        "base-uri": "'none'",
+        "form-action": "'none'",
+        "frame-ancestors": "'none'"
+      },
+      "devCsp": null,
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "freezePrototype": false,
+      "capabilities": ["window"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "DeveloperTool",
+    "shortDescription": "Policy, change and operation of Palo Alto Networks firewalls",
+    "longDescription": "VERTEX reads the configuration of firewalls and Panorama and answers questions about it exactly: what a packet meets, what a rule is good for, what a change really changes. It watches devices, works through faults, and keeps what was found.",
+    "publisher": "Aaron Stovall",
+    "copyright": "Copyright (c) 2026 Aaron Stovall",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": { "installMode": "currentUser" }
+    },
+    "linux": {
+      "deb": { "section": "net" }
+    }
+  }
+}

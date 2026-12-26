@@ -1,0 +1,217 @@
+# Commands worth knowing: area | command | what it shows
+# A leading ! marks commands that exist only at the console, not in the API.
+# <words> are to be filled in. Commands that change something are marked with *.
+system | show system info | Name, model, serial number, versions and uptime
+system | show clock | Time of the management plane
+system | show ntp | Time servers and whether the clock follows one of them
+system | show system resources | Processor, memory and processes of the management plane
+system | show system disk-space | How full each partition is
+system | show system logdb-quota | Space reserved for each kind of log, and how much is used
+system | show system environmentals | Temperatures, fans and power supplies
+system | show system software status | Processes and whether they run
+system | show system files | Core files left behind by crashes
+system | show system masterkey-properties | When the master key expires
+system | show system raid detail | State of the disks, on models that have several
+system | show system state filter <pattern> | Internal state, such as sys.s1.p1.phy for a transceiver
+system | show chassis inventory | Cards of a modular firewall
+system | show jobs all | Commits, installations and other jobs
+system | show jobs id <number> | One job with its warnings and errors
+system | show admins | Administrators signed in at the moment
+system | show admins all | Every administrator account
+system | request license info | Licences and when they expire
+system | request system software info | Releases available and downloaded
+system | request content upgrade info | Content releases available and installed
+system | request anti-virus upgrade info | Antivirus releases available and installed
+system | ! less mp-log <file> | A log file of the management plane, such as ms.log or useridd.log
+system | ! tail follow yes mp-log <file> | A log file while it is being written
+system | ! show system statistics session | Throughput and sessions, refreshed continuously
+system | ! show system statistics application | The busiest applications, refreshed continuously
+configuration | show config running | The configuration in force
+configuration | show config candidate | The configuration being edited
+configuration | show config diff | What the next commit would change
+configuration | show config audit info | Saved versions
+configuration | show config list changes | Who has changes that are not committed
+configuration | show config pushed-shared-policy | Policy received from Panorama
+configuration | show config pushed-template | Template settings received from Panorama
+configuration | show commit-locks | Who is holding a commit lock
+configuration | show config-locks | Who is holding a configuration lock
+sessions | show session info | Totals, limits, rates and timeouts of the session table
+sessions | show session all | Sessions, up to the display limit
+sessions | show session all filter source <address> | Sessions from one address
+sessions | show session all filter destination <address> destination-port <port> | Sessions towards one service
+sessions | show session all filter application <name> | Sessions of one application
+sessions | show session all filter rule <name> | Sessions one rule allowed
+sessions | show session all filter source-user <user> | Sessions of one person
+sessions | show session all filter min-kb <kilobytes> | Sessions that moved at least this much
+sessions | show session all filter state discard | Sessions that are being dropped
+sessions | show session all filter application incomplete | Connections that were never completed
+sessions | show session all filter application unknown-tcp | Connections whose application is not recognised
+sessions | show session all filter ssl-decrypt yes | Sessions being decrypted
+sessions | show session all filter count yes | Only how many there are
+sessions | show session id <number> | Everything about one session
+sessions | show session meter | Sessions per virtual system and its limit
+sessions | show session packet-buffer-protection | Sessions that fill the packet buffers
+sessions | * clear session id <number> | Ends one session
+performance | show running resource-monitor second last 60 | Cores, buffers and descriptors for the last minute
+performance | show running resource-monitor minute last 60 | The same for the last hour
+performance | show running resource-monitor hour last 24 | The same for the last day
+performance | show running resource-monitor day last 7 | The same for the last week
+performance | show running resource-monitor ingress-backlogs | Sessions that hold the most packet descriptors
+performance | show counter global filter delta yes | Every counter that moved since the last look
+performance | show counter global filter delta yes severity drop | Why packets were dropped since the last look
+performance | show counter global filter packet-filter yes delta yes | Counters of the packets a capture filter matches
+performance | show counter global filter category flow delta yes | Counters of the forwarding stage
+performance | show counter global filter category proxy delta yes | Counters of decryption
+performance | show counter global filter aspect dos delta yes | Counters of flood protection
+performance | show counter global name <counter> | One counter
+performance | ! debug dataplane pool statistics | Memory pools of the data plane
+interfaces | show interface all | Links, zones and addresses
+interfaces | show interface <name> | One interface with its counters
+interfaces | show interface management | The management port
+interfaces | show interface logical | Addresses, zones and routers only
+interfaces | show interface hardware | Speed, duplex and link only
+interfaces | show counter interface all | Bytes, packets, errors and drops of every interface
+interfaces | show counter interface <name> | The same for one interface
+interfaces | show lacp aggregate-ethernet all | Members of link aggregates and their state
+interfaces | show lldp neighbors all | What is connected to which port
+interfaces | show arp all | Addresses and hardware addresses in the neighbourhood
+interfaces | show arp management | The same for the management port
+interfaces | show neighbor interface all | The same for IPv6
+interfaces | show mac all | Hardware addresses learned on switched ports
+interfaces | show vlan all | VLANs and their ports
+interfaces | show dhcp server lease interface all | Addresses given out by the firewall
+interfaces | show dhcp client state all | Addresses the firewall obtained itself
+routing | show routing route | The routing table
+routing | show routing route destination <network> | Routes to one network
+routing | show routing route type static | Static routes only
+routing | show routing fib | What the data plane really uses to forward
+routing | show routing summary | Routers, protocols and numbers of routes
+routing | show routing resource | Routes in use and the limit
+routing | show routing interface | Interfaces by router
+routing | show routing path-monitor | Static routes that depend on a monitored path
+routing | test routing fib-lookup virtual-router <router> ip <address> | Where a packet to this address would go
+routing | show routing protocol bgp summary | Routers, peers and prefixes
+routing | show routing protocol bgp peer | State, timers and counters of each peer
+routing | show routing protocol bgp peer-group | Peer groups and their settings
+routing | show routing protocol bgp loc-rib | Best paths
+routing | show routing protocol bgp loc-rib-detail | The same with every attribute
+routing | show routing protocol bgp rib-out | What is advertised to peers
+routing | show routing protocol bgp policy | Import, export and aggregation rules
+routing | show routing protocol ospf summary | Router identifiers, areas and counters
+routing | show routing protocol ospf neighbor | Neighbours and their state
+routing | show routing protocol ospf interface | Interfaces, timers and roles
+routing | show routing protocol ospf area | Areas and their types
+routing | show routing protocol ospf lsdb | The link state database
+routing | show routing protocol ospf dumplsdb | The same with the contents of every entry
+routing | show routing protocol redist all | Routes passed between protocols
+routing | show routing bfd summary | Fast failure detection sessions
+routing | show routing multicast route | Multicast routes
+routing | show advanced-routing route | The routing table of the newer routing engine
+routing | show advanced-routing bgp summary | BGP of the newer routing engine
+routing | show advanced-routing ospf neighbor | OSPF neighbours of the newer routing engine
+high availability | show high-availability state | Roles, reasons and whether the pair is in step
+high availability | show high-availability all | The same with settings and links
+high availability | show high-availability state-synchronization | Session synchronisation and its errors
+high availability | show high-availability transitions | How often roles changed
+high availability | show high-availability flap-statistics | Changes that count towards suspension
+high availability | show high-availability link-monitoring | Interfaces that trigger a failover
+high availability | show high-availability path-monitoring | Destinations that trigger a failover
+high availability | show high-availability control-link statistics | Heartbeats sent, received and lost
+high availability | show high-availability virtual-address | Floating addresses of an active/active pair
+high availability | * request high-availability state suspend | Hands over to the other firewall
+high availability | * request high-availability state functional | Takes part in the pair again
+high availability | * request high-availability sync-to-remote running-config | Copies the configuration to the other firewall
+vpn | show vpn ike-sa | Phase 1 of every tunnel
+vpn | show vpn ike-sa gateway <name> | Phase 1 of one gateway
+vpn | show vpn ipsec-sa | Phase 2 of every tunnel
+vpn | show vpn ipsec-sa tunnel <name> | Phase 2 of one tunnel
+vpn | show vpn flow | Tunnels as the data plane sees them
+vpn | show vpn flow name <name> | One tunnel with packets, bytes and errors
+vpn | show vpn gateway | Gateways and their settings
+vpn | show vpn tunnel | Tunnels and their settings
+vpn | show running tunnel flow all | Every tunnel with its counters
+vpn | * test vpn ike-sa gateway <name> | Starts phase 1 with a gateway
+vpn | * test vpn ipsec-sa tunnel <name> | Starts phase 2 of a tunnel
+vpn | ! less mp-log ikemgr.log | Why a negotiation failed
+remote access | show global-protect-gateway current-user | People connected at the moment
+remote access | show global-protect-gateway previous-user | People who were connected before
+remote access | show global-protect-gateway statistics | Numbers per gateway
+remote access | show global-protect-gateway gateway | Gateways, tunnels and address pools
+remote access | show global-protect-gateway flow | Tunnels of connected people
+remote access | show user ip-user-mapping all type GP | Users known from remote access
+remote access | ! less mp-log gpsvc.log | Sign-ins and why they failed
+users | show user ip-user-mapping all | Users known at the data plane
+users | show user ip-user-mapping ip <address> | Who is behind one address, and their groups
+users | show user ip-user-mapping-mp all | Users known at the management plane
+users | show user user-ids | Users and the groups they belong to
+users | show user group list | Groups that were read
+users | show user group name <group> | Members of one group
+users | show user group-mapping state all | Directory servers and the last update of groups
+users | show user group-mapping statistics | How long updates take
+users | show user user-id-agent state all | Agents that report who is signed in where
+users | show user user-id-agent statistics | Messages from those agents
+users | show user server-monitor state all | Directory servers read without an agent
+users | show user server-monitor statistics | Events read from them
+users | show redistribution agent state all | Firewalls this one learns users from
+users | show redistribution service status | Whether this firewall passes users on
+users | ! debug user-id refresh group-mapping all | Reads all groups again
+policy | show running security-policy | Rules as the data plane enforces them
+policy | show running nat-policy | Translation rules as enforced
+policy | show running pbf-policy | Forwarding rules as enforced
+policy | show running decryption-policy | Decryption rules as enforced
+policy | show running qos-policy | Quality of service rules as enforced
+policy | show running application-override-policy | Rules that skip application identification
+policy | show running ippool | Address pools for translation and how full they are
+policy | show running nat-rule-ippool rule <name> | Pool of one translation rule
+policy | show rule-hit-count vsys vsys-name vsys1 rule-base security rules all | How often each rule matched and when | <show><rule-hit-count><vsys><vsys-name><entry name='vsys1'><rule-base><entry name='security'><rules><all/></rules></entry></rule-base></entry></vsys-name></vsys></rule-hit-count></show>
+policy | test security-policy-match from <zone> to <zone> source <address> destination <address> protocol <number> destination-port <port> | The rule a connection would match
+policy | test nat-policy-match from <zone> to <zone> source <address> destination <address> protocol <number> destination-port <port> | The translation a connection would get
+policy | test decryption-policy-match from <zone> to <zone> source <address> destination <address> | Whether a connection would be decrypted
+policy | test pbf-policy-match from <zone> source <address> destination <address> protocol <number> | The forwarding rule a connection would match
+policy | show object registered-ip all | Addresses with tags, for dynamic groups
+policy | show object dynamic-address-group all | Members of dynamic groups
+policy | request system external-list show type ip name <list> | What an external list contains
+policy | request system external-list stats type ip name <list> | When an external list was last read
+policy | request system fqdn show | Addresses behind names used in policy
+threat | show wildfire status | Whether file analysis can be reached
+threat | show wildfire statistics | Files sent and verdicts received
+threat | show url-cloud status | Whether web categories can be looked up
+threat | test url <address> | The category of a web address
+threat | show threat id <number> | What a signature detects
+threat | show dos-protection zone <zone> blocked source | Addresses blocked by flood protection
+threat | show dos-block-table all | Addresses blocked in hardware and software
+threat | show zone-protection zone <zone> | Flood and scan protection of a zone
+threat | show dns-proxy fqdn all | Names used in policy and when they are resolved again
+decryption | show system setting ssl-decrypt setting | Decryption settings in force
+decryption | show system setting ssl-decrypt memory | Memory used by decryption
+decryption | show system setting ssl-decrypt exclude-cache | Servers that are left alone after a failure
+decryption | show system setting ssl-decrypt certificate | Certificates used for decryption
+logging | show logging-status | Whether logs reach Panorama and collectors
+logging | show panorama-status | Connection to Panorama
+logging | show log system direction equal backward | The newest system messages
+logging | show log system severity equal critical direction equal backward | The newest critical messages
+logging | show log config direction equal backward | The newest configuration changes
+logging | show log traffic direction equal backward | The newest connections
+logging | show log threat direction equal backward | The newest detections
+logging | ! debug log-receiver statistics | Logs received, written and lost
+quality of service | show qos interface <name> counter | Traffic per class on one interface
+quality of service | ! show qos interface <name> throughput 0 | The same as a rate, refreshed continuously
+panorama | show devices all | Firewalls and whether they are connected
+panorama | show devices connected | Connected firewalls only
+panorama | show devicegroups | Device groups and whether they are in step
+panorama | show templates | Templates and whether they are in step
+panorama | show log-collector all | Log collectors and their state
+packet capture | ! debug dataplane packet-diag show setting | Filters and captures in force
+packet capture | ! debug dataplane packet-diag clear all | Removes filters and captures
+packet capture | ! debug dataplane packet-diag set filter index 1 match source <address> destination <address> | Which packets to capture. There can be four filters
+packet capture | ! debug dataplane packet-diag set filter index 2 match source <address> destination <address> | The way back, with the addresses after translation
+packet capture | ! debug dataplane packet-diag set filter offload no | Also captures what hardware would forward (PAN-OS 11.1 and later)
+packet capture | ! debug dataplane packet-diag set filter on | Switches the filter on
+packet capture | ! debug dataplane packet-diag set filter off | Switches the filter off again
+packet capture | ! debug dataplane packet-diag set capture stage receive file rx.pcap | Packets as they arrive
+packet capture | ! debug dataplane packet-diag set capture stage firewall file fw.pcap | Packets inside the firewall
+packet capture | ! debug dataplane packet-diag set capture stage transmit file tx.pcap | Packets as they leave
+packet capture | ! debug dataplane packet-diag set capture stage drop file drop.pcap | Packets the firewall drops
+packet capture | ! debug dataplane packet-diag set capture on | Starts the capture
+packet capture | ! debug dataplane packet-diag set capture off | Ends the capture
+packet capture | ! view-pcap filter-pcap drop.pcap | Shows a capture
