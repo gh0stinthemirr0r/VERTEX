@@ -47,8 +47,8 @@ scripts and pipelines. `vertex serve` opens the whole application in a browser o
 
 **And also**
 
-- Ten thousand rules are no obstacle. They are audited, or cleaned up with proof, in one to two seconds, and a
-  request for access is worked out in about half a second.
+- Ten thousand rules are no obstacle. They are audited, or cleaned up with proof, in about two seconds, and a request
+  for access is worked out in about half a second.
 - After a week, measurements know what is usual for each hour of it. An alert says what is probably wrong, and which
   procedure finds out more. Observe also says when a limit is reached if it goes on like this.
 - Rules nobody uses are found by what every firewall that has them counted. What is in use at another site, or was

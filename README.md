@@ -123,7 +123,7 @@ cause, and names the most likely one.
 | **Cases** | What you found, with evidence, as a report in HTML, PDF, Word, Excel and Markdown. |
 
 `Ctrl K` finds rules, objects, devices, commands and procedures, and understands questions such as
-`10.1.1.5 -> 8.8.8.8:443 ssl`. Ten thousand rules are audited, or cleaned up with proof, in one to two seconds.
+`10.1.1.5 -> 8.8.8.8:443 ssl`. Ten thousand rules are audited, or cleaned up with proof, in about two seconds.
 
 ## Start
 
